@@ -92,7 +92,12 @@ async function atender(c, conta, sc, log, cont) {
   const ja = await meta.getPagina(`${meta.PAGE_ID}/conversations`, {
     platform: "instagram", user_id: uid, fields: "id,messages.limit(1){id}",
   });
-  if (ja.error) { cont.erros++; return false; }
+  // 30/11/2026: a Meta responde erro 100/2534001 ("o dono do tópico arquivou ou excluiu esta conversa
+  // ou o tópico não existe") para quem apagou a conversa antiga. Não há conversa viva para o Diego
+  // conduzir, então a pessoa recebe a amostra. Antes isso virava erro e nova tentativa para sempre,
+  // até o comentário passar dos 7 dias sem resposta.
+  const apagada = ja.error?.error_subcode === 2534001;
+  if (ja.error && !apagada) { cont.erros++; return false; }
   const conversa = (ja.data || []).some((x) => x.messages?.data?.length);
   const codigo = codigoNovo();
   let minha = false;

@@ -34,5 +34,7 @@ exatamente **AMOSTRA** em post de até 90 dias recebe, por resposta privada, o l
   `workflow_dispatch` com o `GH_TOKEN` da Vercel. Só dispara se a última rodada começou há mais de 8 minutos; sem segredo na URL.
   Motivo: o cron "a cada 10 min" do GitHub rodava umas 3 vezes por dia (27 a 30/11) e o direct demorava horas. O `schedule`
   do `amostra.yml` ficou como rede de segurança. Desligar o robô: desativar o job no cron-job.org E o workflow.
-- **Pendência:** 1 pedido de AMOSTRA dá `erros: 1` em toda rodada desde, pelo menos, 27/11 (a consulta de conversa falha e ele
-  tenta de novo para sempre). Causa não investigada.
+- **Erro 100/2534001 da Meta (corrigido em 30/11/2026):** para quem apagou a conversa antiga com o @vendanaobra, a consulta
+  de conversa responde "o dono do tópico arquivou ou excluiu esta conversa ou o tópico não existe". O robô tratava como
+  falha e tentava de novo para sempre (`erros: 1` em toda rodada desde 27/11), até o comentário passar dos 7 dias. Agora
+  conta como "sem conversa" e a pessoa recebe a amostra. Qualquer outro erro da consulta continua sendo nova tentativa.
