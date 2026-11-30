@@ -35,13 +35,13 @@ async function conta() {
   return out;
 }
 
-async function cliques() {
+async function cliques(pasta = "amostra") {
   const token = process.env.BLOB_TOKEN;
   if (!token) return null;
   const pessoas = new Set();
   let total = 0, cursor = null;
   do {
-    const q = new URLSearchParams({ prefix: "amostra/", limit: "1000" });
+    const q = new URLSearchParams({ prefix: `${pasta}/`, limit: "1000" });
     if (cursor) q.set("cursor", cursor);
     const r = await (await fetch(`https://vercel.com/api/blob/?${q}`, {
       headers: { authorization: `Bearer ${token}`, "x-api-version": "12" },
@@ -74,7 +74,7 @@ async function vendas() {
 
 const pct = (a, b) => (b ? `${((100 * a) / b).toFixed(1)}%` : "-");
 
-const [c, cl, v, { dados: conv }] = await Promise.all([conta(), cliques(), vendas(), ler("conversas.json", {})]);
+const [c, cl, clCad, v, { dados: conv }] = await Promise.all([conta(), cliques(), cliques("cliques"), vendas(), ler("conversas.json", {})]);
 const da = Object.values(conv).filter((x) => x.via === "amostra-actions");
 const desdeTxt = ini.toISOString().slice(0, 10);
 const dentro = (x) => x.t1 && x.t1 >= desdeTxt;
@@ -82,6 +82,10 @@ const enviadas = da.filter((x) => x.formato === "amostra" && dentro(x));
 const jaConversa = da.filter((x) => x.formato === "ja-conversa").length;
 const responderam = enviadas.filter((x) => x.respondeu).length;
 const clicaram = cl ? enviadas.filter((x) => cl.codigos.has(x.codigo)).length : null;
+
+// CADERNO (30/11/2026): quem comentou a palavra e recebeu o link do combo (/c/<código>)
+const cadernos = Object.values(conv).filter((x) => x.caderno?.t && x.caderno.t >= desdeTxt);
+const cadClicaram = clCad ? cadernos.filter((x) => clCad.codigos.has(x.caderno.codigo)).length : null;
 
 const md = `# Placar AMOSTRA, ${br(ini)} a ${br(fim)}
 
@@ -97,6 +101,8 @@ const md = `# Placar AMOSTRA, ${br(ini)} a ${br(fim)}
 | Responderam a mensagem | ${responderam} | ${pct(responderam, enviadas.length)} |
 | Abriram o link da amostra (direct) | ${clicaram ?? "-"} | ${pct(clicaram, enviadas.length)} |
 | Cliques na amostra, todas as pessoas do direct | ${cl ? `${cl.total} cliques / ${cl.pessoas} códigos` : "-"} | |
+| CADERNO atendidos no direct (link do combo) | ${cadernos.length} | |
+| Abriram o link do combo (direct) | ${cadClicaram ?? "-"} | ${pct(cadClicaram, cadernos.length)} |
 | Cadernos vendidos | ${v ? v.caderno : "-"} | ${c.seguidores_novos ? (1000 * (v?.caderno || 0) / c.seguidores_novos).toFixed(2) : "-"} por 1.000 seguidores novos (régua 19/12: 1) |
 | Outras vendas (Kiwify) | ${v ? v.outros : "-"} | |
 

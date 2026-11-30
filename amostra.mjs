@@ -10,6 +10,12 @@
 //
 // REPO PÚBLICO (minutos do Actions grátis): este script NUNCA imprime @, nome, texto ou código.
 // Só contagens. O detalhe vai para o repo PRIVADO vno-direct-estado (conversas.json, log/).
+//
+// 30/11/2026 (pedido do Diego): segunda palavra, CADERNO. O carrossel diário passou a fechar com
+// "Comenta CADERNO" e TODA pessoa que comenta exatamente CADERNO recebe no direct o link do combo
+// Caderno do Vendedor + Venda Blindada (vendanaobra.com.br/c/<código>, clique gravado no Blob do
+// site). Vale inclusive para quem já recebeu a amostra e para quem já conversa no direct ("toda
+// pessoa que comentar"); uma vez por pessoa (campo `caderno` da conversa); SAIR/EXCLUIR respeitados.
 import { randomBytes } from "node:crypto";
 import * as meta from "./lib/meta.js";
 import { ler, mudar, anotar, agora } from "./lib/estado.js";
@@ -20,6 +26,9 @@ const DIAS_POSTS = 90;
 const DIAS_PRIVADA = 7;
 const INICIO = new Date("2026-11-23T18:00:00Z");
 const SITE = "https://vendanaobra.com.br/a/";
+const PALAVRA_CADERNO = "caderno";
+const INICIO_CADERNO = new Date("2026-11-30T16:30:00Z");
+const SITE_CADERNO = "https://vendanaobra.com.br/c/";
 const RESPOSTAS_PUBLICAS = ["Te mandei no direct!", "Te chamei no direct!", "Olha teu direct!", "Te mandei mensagem no direct!"];
 
 export const norm = (t) => (t || "").normalize("NFD").replace(/\p{Mn}/gu, "").toLowerCase()
@@ -31,6 +40,15 @@ export function texto(codigo) {
     "São os 5 passos do meu método de vendas: Atração, Conexão, Diagnóstico, Oferta e Decisão\nUma ficha de cada para você usar amanhã",
     `Aqui: ${SITE}${codigo}`,
     "Depois me conta qual passo mais trava a sua venda hoje",
+  ].join("\n\n");
+}
+
+export function textoCaderno(codigo) {
+  return [
+    "Olá! Diego aqui\nVi que você pediu o Caderno",
+    "O Caderno do Vendedor e a Venda Blindada vêm juntos: o meu método de vendas em 5 passos, com as falas prontas, e o contrato que eu uso nas minhas vendas na construção",
+    `Aqui: ${SITE_CADERNO}${codigo}`,
+    "Depois me conte qual parte da venda mais trava você hoje",
   ].join("\n\n");
 }
 
@@ -109,6 +127,40 @@ async function atender(c, conta, sc, log, cont) {
   return true;
 }
 
+// CADERNO: manda o link do combo a toda pessoa que comentou a palavra, uma vez por pessoa.
+// Devolve false quando precisa tentar de novo na próxima rodada.
+async function atenderCaderno(c, conta, sc, log, cont) {
+  if (!c.from?.id) return false;
+  const codigo = codigoNovo();
+  let minha = false;
+  await mudar("conversas.json", {}, (conv) => {
+    if (conv[conta]?.caderno) return false;
+    conv[conta] ??= {
+      formato: "caderno", post: sc, comentario: (c.text || "").slice(0, 200),
+      t1: null, respondeu: null, igsid: c.from.id, via: "caderno-actions", obs: "",
+    };
+    conv[conta].caderno = { t: null, codigo, post: sc };
+    minha = true;
+  }, `caderno: ${conta} (reserva)`);
+  if (!minha) return true;
+  const env = await meta.mensagem({ comment_id: c.id }, { text: textoCaderno(codigo) });
+  if (env.error) {
+    cont.erros++;
+    await mudar("conversas.json", {}, (conv) => { conv[conta].caderno.obs = `${agora()} falhou (${env.error.message})`; }, `caderno falhou: ${conta}`);
+    log.push(`@${conta} (${sc}): caderno FALHOU (${env.error.message})`);
+    return true;
+  }
+  const pub = await meta.responderPublico(c.id, RESPOSTAS_PUBLICAS[Math.floor(Math.random() * RESPOSTAS_PUBLICAS.length)]);
+  await mudar("conversas.json", {}, (conv) => {
+    conv[conta].caderno.t = agora();
+    if (conv[conta].via === "caderno-actions") conv[conta].t1 = agora();
+    conv[conta].caderno.resposta_publica = pub.error ? null : agora();
+  }, `caderno: ${conta}`);
+  cont.cadernos++;
+  log.push(`@${conta} (${sc}): caderno enviado (código ${codigo})${pub.error ? `, resposta pública falhou (${pub.error.message})` : " + resposta pública"}`);
+  return true;
+}
+
 // De hora em hora: Reel dos últimos 10 dias que passou de 3.000 views ganha o comentário do
 // próprio @vendanaobra chamando a palavra (frente E da estratégia). Um comentário por Reel, para
 // sempre (comentados-amostra.json). Os 9 de 23/11 foram feitos à mão e já estão no arquivo.
@@ -136,7 +188,7 @@ async function comentarVirais(lista, cont) {
 }
 
 export async function rodada() {
-  const cont = { posts: 0, lidos: 0, pedidos: 0, enviadas: 0, ja_conversa: 0, virais: 0, erros: 0 };
+  const cont = { posts: 0, lidos: 0, pedidos: 0, enviadas: 0, ja_conversa: 0, pedidos_caderno: 0, cadernos: 0, virais: 0, erros: 0 };
   const log = [];
   const { dados: roteiros } = await ler("roteiros.json", { posts: {} });
   const naoLista = Array.isArray(roteiros.nao_enviar) ? roteiros.nao_enviar : Object.keys(roteiros.nao_enviar || {});
@@ -153,13 +205,22 @@ export async function rodada() {
     conv ??= (await ler("conversas.json", {})).dados;
     let ok = true;
     for (const c of await comentarios(m.id)) {
-      if (norm(c.text) !== PALAVRA) continue;
+      const dito = norm(c.text);
+      if (dito !== PALAVRA && dito !== PALAVRA_CADERNO) continue;
       const conta = (c.username || "").toLowerCase();
-      if (!conta || conta === "vendanaobra" || nao.has(conta) || conv[conta]) continue;
+      if (!conta || conta === "vendanaobra" || nao.has(conta)) continue;
       const t = new Date(c.timestamp);
+      if (dito === PALAVRA_CADERNO) {
+        if (conv[conta]?.caderno || t < INICIO_CADERNO || Date.now() - t > DIAS_PRIVADA * DIA) continue;
+        cont.pedidos_caderno++;
+        if (await atenderCaderno(c, conta, m.shortcode, log, cont)) conv[conta] = { ...conv[conta], caderno: {} };
+        else ok = false;
+        continue;
+      }
+      if (conv[conta]) continue;
       if (t < INICIO || Date.now() - t > DIAS_PRIVADA * DIA) continue;
       cont.pedidos++;
-      if (await atender(c, conta, m.shortcode, log, cont)) conv[conta] = { formato: "amostra" };
+      if (await atender(c, conta, m.shortcode, log, cont)) conv[conta] = { ...conv[conta], formato: "amostra" };
       else ok = false;
     }
     if (ok) contagem[m.shortcode] = m.comments_count;
