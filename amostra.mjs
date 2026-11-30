@@ -12,7 +12,7 @@
 // Só contagens. O detalhe vai para o repo PRIVADO vno-direct-estado (conversas.json, log/).
 //
 // 30/11/2026 (pedido do Diego): segunda palavra, CADERNO. O carrossel diário passou a fechar com
-// "Comenta CADERNO" e TODA pessoa que comenta exatamente CADERNO recebe no direct o link do combo
+// "Comenta CADERNO" e TODA pessoa que comenta exatamente CADERNO recebe no direct o link do Caderno do Vendedor Blindado
 // Caderno do Vendedor + Venda Blindada (vendanaobra.com.br/c/<código>, clique gravado no Blob do
 // site). Vale inclusive para quem já recebeu a amostra e para quem já conversa no direct ("toda
 // pessoa que comentar"); uma vez por pessoa (campo `caderno` da conversa); SAIR/EXCLUIR respeitados.
@@ -46,7 +46,7 @@ export function texto(codigo) {
 export function textoCaderno(codigo) {
   return [
     "Olá! Diego aqui\nVi que você pediu o Caderno",
-    "O Caderno do Vendedor e a Venda Blindada vêm juntos: o meu método de vendas em 5 passos, com as falas prontas, e o contrato que eu uso nas minhas vendas na construção",
+    "O Caderno do Vendedor Blindado reúne o meu método de vendas em 5 passos, com as falas prontas, e o contrato que eu uso nas minhas vendas na construção. São dois materiais, entregues na mesma compra",
     `Aqui: ${SITE_CADERNO}${codigo}`,
     "Depois me conte qual parte da venda mais trava você hoje",
   ].join("\n\n");
@@ -132,7 +132,7 @@ async function atender(c, conta, sc, log, cont) {
   return true;
 }
 
-// CADERNO: manda o link do combo a toda pessoa que comentou a palavra, uma vez por pessoa.
+// CADERNO: manda o link do Caderno do Vendedor Blindado a toda pessoa que comentou a palavra, uma vez por pessoa.
 // Devolve false quando precisa tentar de novo na próxima rodada.
 async function atenderCaderno(c, conta, sc, log, cont) {
   if (!c.from?.id) return false;

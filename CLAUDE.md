@@ -7,12 +7,12 @@ exatamente **AMOSTRA** em post de até 90 dias recebe, por resposta privada, o l
 
 - **30/11/2026: segunda palavra, CADERNO** (pedido do Diego). O carrossel diário das 12h20 (`canteiro-stories\carrossel_viral.py`,
   `CTA_CADERNO`) fecha com "Comenta CADERNO" no último slide e na legenda, no lugar de AMOSTRA. Quem comenta exatamente
-  CADERNO recebe por resposta privada o link do combo Caderno do Vendedor + Venda Blindada (`vendanaobra.com.br/c/<código>`,
+  CADERNO recebe por resposta privada o link do Caderno do Vendedor Blindado (Caderno + Venda Blindada) (`vendanaobra.com.br/c/<código>`,
   clique no Blob em `cliques/<código>/`) e "Te mandei no direct!" em público. **Toda pessoa**: inclusive quem já recebeu a
   amostra e quem já conversa no direct; uma vez por pessoa (campo `caderno` da conversa; conversa nova nasce com
   `via: caderno-actions`); SAIR/EXCLUIR respeitados; só comentário feito depois de 30/11 13h30. Preço nunca no direct.
   Os Reels continuam com AMOSTRA (fala, legenda e comentário nos virais): o Diego pediu a troca só nos carrosséis.
-  O placar de sexta ganhou as linhas "CADERNO atendidos" e "Abriram o link do combo".
+  O placar de sexta ganhou as linhas "CADERNO atendidos" e "Abriram o link do Caderno do Vendedor Blindado".
 - Na bio (vendanaobra.com.br), desde 24/11/2026 a amostra NÃO tem card nem link: o card do Caderno (1º) leva só
   à LP /caderno, e as 5 fichas moram dentro dela (seção #amostra, depois dos 5 passos). A /amostra segue no ar
   para o robô. Toques da bio na /amostra vão a zero; comparar pela venda do Caderno.
