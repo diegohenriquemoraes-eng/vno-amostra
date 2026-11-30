@@ -29,3 +29,6 @@ exatamente **AMOSTRA** em post de até 90 dias recebe, por resposta privada, o l
 - De hora em hora (minuto < 10 UTC), Reel dos últimos 10 dias acima de 3.000 views ganha o comentário "Comenta AMOSTRA..." do @vendanaobra, uma vez (`comentados-amostra.json`).
 - **Placar de sexta** (`placar.mjs`, 09h BRT): funil da semana em `placar/AAAA-MM-DD.md` no repo privado vno-direct-estado (Instagram, robô, cliques da amostra pelo Blob do site com o segredo `BLOB_TOKEN`, vendas pela base do ecossistema-vno). Linha de base 16-23/11: 607 visitas, 3 toques no link (0,5%), 0 Caderno.
 - `lib/meta.js` (+ `comentar`) e `lib/estado.js` são cópias do vno-direct.
+- **Pendência (achado em 30/11/2026):** o cron "a cada 10 min" do GitHub está rodando umas 3 vezes por dia (27 a 30/11), então o
+  direct demora horas. Saída provável: disparar o workflow de fora (cron-job.org, como no vno-direct). Há também 1 pedido de
+  AMOSTRA que dá `erros: 1` em toda rodada desde 29/11 (a consulta de conversa falha e ele tenta de novo para sempre).
