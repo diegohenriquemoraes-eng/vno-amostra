@@ -1,4 +1,8 @@
-# vno-amostra — robô da palavra AMOSTRA do @vendanaobra
+# vno-amostra — robô da palavra CADERNO do @vendanaobra (AMOSTRA encerrada em 01/12/2026)
+
+> **01/12/2026, pedido do Diego:** a AMOSTRA foi encerrada. O robô só responde CADERNO (carrossel diário).
+> Desligados: a resposta a AMOSTRA e o comentário "Comenta AMOSTRA" nos Reels virais (`AMOSTRA_LIGADA = false` em `amostra.mjs`)
+> e o workflow "Placar AMOSTRA". O resto deste arquivo descreve o desenho de 23/11 a 30/11.
 
 Desde 23/11/2026 (estratégia "seguidor novo → Caderno", aprovada pelo Diego). Quem comenta
 exatamente **AMOSTRA** em post de até 90 dias recebe, por resposta privada, o link

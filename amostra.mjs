@@ -26,6 +26,10 @@ const DIAS_POSTS = 90;
 const DIAS_PRIVADA = 7;
 const INICIO = new Date("2026-11-23T18:00:00Z");
 const SITE = "https://vendanaobra.com.br/a/";
+// 01/12/2026 (pedido do Diego): AMOSTRA encerrada. Fica só o CADERNO do carrossel diário.
+// Desligado: a resposta a AMOSTRA e o comentário "Comenta AMOSTRA" nos Reels virais.
+// Religar = trocar para true.
+const AMOSTRA_LIGADA = false;
 const PALAVRA_CADERNO = "caderno";
 const INICIO_CADERNO = new Date("2026-11-30T16:30:00Z");
 const SITE_CADERNO = "https://vendanaobra.com.br/c/";
@@ -202,7 +206,7 @@ export async function rodada() {
   const antes = JSON.stringify(contagem);
   let conv = null;
   const lista = await posts();
-  try { await comentarVirais(lista, cont); } catch { cont.erros++; }
+  if (AMOSTRA_LIGADA) { try { await comentarVirais(lista, cont); } catch { cont.erros++; } }
   for (const m of lista) {
     cont.posts++;
     if (!m.comments_count || contagem[m.shortcode] === m.comments_count) continue;
@@ -222,6 +226,7 @@ export async function rodada() {
         else ok = false;
         continue;
       }
+      if (!AMOSTRA_LIGADA) continue;
       if (conv[conta]) continue;
       if (t < INICIO || Date.now() - t > DIAS_PRIVADA * DIA) continue;
       cont.pedidos++;
