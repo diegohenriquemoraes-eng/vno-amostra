@@ -9,6 +9,16 @@ exatamente **AMOSTRA** em post de até 90 dias recebe, por resposta privada, o l
 `vendanaobra.com.br/a/<código>` (amostra grátis dos 5 passos, clique gravado no Blob do site) e
 "Te mandei no direct!" em público. A cada 10 min no GitHub Actions (repo PÚBLICO = minutos grátis).
 
+> **05/12/2026, pedido do Diego: terceira palavra, BLINDADO (`blindado.mjs`), roda na nuvem por dias.** Quem comenta BLINDADO
+> ou variação (brindado, blinda, brindando, blindada; nunca "brinde") no Reel "Terminando eu faço o pix" (id 17935867014167860,
+> `POSTS_FIXOS`) ou em post cuja legenda tenha "blindad", em até 7 dias: 1) resposta privada "Oi! Tudo bem? Diego aqui, vou te
+> enviar um áudio" com botão "Pode mandar" + "Te chamei no direct!" no comentário; 2) quando a pessoa responde no direct (botão
+> ou qualquer texto), o robô manda o áudio do Diego inteiro (1:32, https://vno-direct.vercel.app/audio/blindado-e1d10c41de.m4a,
+> hospedado no projeto vno-direct da Vercel) e o link https://vendanaobra.com.br/caderno. Duas etapas porque a resposta privada
+> libera UMA mensagem só. Campo `blindado.fase` da conversa: aguardando → completo. Os 23 atendidos à mão pelo Chrome em
+> 05/12 estão marcados `via: manual-claude`. Desligar: tirar o id de `POSTS_FIXOS`. Trocar o áudio: novo arquivo em
+> `vno-direct/public/audio/`, deploy da Vercel e mudar `AUDIO`.
+
 - **30/11/2026: segunda palavra, CADERNO** (pedido do Diego). O carrossel diário das 12h20 (`canteiro-stories\carrossel_viral.py`,
   `CTA_CADERNO`) fecha com "Comenta CADERNO" no último slide e na legenda, no lugar de AMOSTRA. Quem comenta exatamente
   CADERNO recebe por resposta privada o link do Caderno do Vendedor Blindado (Caderno + Venda Blindada) (`vendanaobra.com.br/c/<código>`,
