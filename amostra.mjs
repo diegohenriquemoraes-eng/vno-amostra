@@ -19,6 +19,7 @@
 import { randomBytes } from "node:crypto";
 import * as meta from "./lib/meta.js";
 import { ler, mudar, anotar, agora } from "./lib/estado.js";
+import * as blindado from "./blindado.mjs";
 
 const PALAVRA = "amostra";
 const DIA = 86400e3;
@@ -76,7 +77,7 @@ async function comentarios(id) {
 }
 
 async function posts() {
-  const campos = { fields: "id,shortcode,timestamp,comments_count,media_product_type", limit: "100" };
+  const campos = { fields: "id,shortcode,caption,timestamp,comments_count,media_product_type", limit: "100" };
   const lista = [];
   let r = await meta.get(`${meta.IG_ID}/media`, campos);
   for (;;) {
@@ -197,7 +198,7 @@ async function comentarVirais(lista, cont) {
 }
 
 export async function rodada() {
-  const cont = { posts: 0, lidos: 0, pedidos: 0, enviadas: 0, ja_conversa: 0, pedidos_caderno: 0, cadernos: 0, virais: 0, erros: 0 };
+  const cont = { posts: 0, lidos: 0, pedidos: 0, enviadas: 0, ja_conversa: 0, pedidos_caderno: 0, cadernos: 0, virais: 0, blindado_frases: 0, blindado_responderam: 0, blindado_audios: 0, erros: 0 };
   const log = [];
   const { dados: roteiros } = await ler("roteiros.json", { posts: {} });
   const naoLista = Array.isArray(roteiros.nao_enviar) ? roteiros.nao_enviar : Object.keys(roteiros.nao_enviar || {});
@@ -215,6 +216,14 @@ export async function rodada() {
     let ok = true;
     for (const c of await comentarios(m.id)) {
       const dito = norm(c.text);
+      if (blindado.postBlindado(m) && blindado.ehBlindado(c.text)) {
+        const conta = (c.username || "").toLowerCase();
+        if (!conta || conta === "vendanaobra" || nao.has(conta) || conv[conta]?.blindado) continue;
+        if (Date.now() - new Date(c.timestamp) > DIAS_PRIVADA * DIA) continue;
+        if (await blindado.abrir(c, conta, m.shortcode, log, cont)) conv[conta] = { ...conv[conta], blindado: {} };
+        else ok = false;
+        continue;
+      }
       if (dito !== PALAVRA && dito !== PALAVRA_CADERNO) continue;
       const conta = (c.username || "").toLowerCase();
       if (!conta || conta === "vendanaobra" || nao.has(conta)) continue;
@@ -235,6 +244,7 @@ export async function rodada() {
     }
     if (ok) contagem[m.shortcode] = m.comments_count;
   }
+  try { await blindado.completar((await ler("conversas.json", {})).dados, log, cont); } catch { cont.erros++; }
   if (JSON.stringify(contagem) !== antes) {
     await mudar("contagem-amostra.json", {}, (c) => { Object.assign(c, contagem); }, "contagem amostra");
   }
