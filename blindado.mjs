@@ -12,7 +12,9 @@ import { mudar, agora, quando } from "./lib/estado.js";
 
 const DIA = 86400e3;
 export const POSTS_FIXOS = new Set(["17935867014167860"]); // Reel "Terminando eu faço o pix" (05/12/2026)
-export const AUDIO = "https://vno-direct.vercel.app/audio/blindado-e1d10c41de.m4a";
+export const AUDIO = "https://vno-direct.vercel.app/audio/blindado-e1d10c41de.m4a"; // inteiro (referência)
+// Igual ao que saiu pelo Chrome: o áudio em 2 partes (0:53 e 0:40), cortado numa pausa da fala.
+export const AUDIOS = [1, 2].map((n) => `https://vno-direct.vercel.app/audio/blindado-e1d10c41de-${n}.m4a`);
 export const LINK = "https://vendanaobra.com.br/caderno";
 export const FRASE = "Oi! Tudo bem? Diego aqui, vou te enviar um áudio";
 const BOTAO = "Pode mandar";
@@ -71,7 +73,11 @@ export async function completar(conv, log, cont) {
     const resposta = msgs.find((m) => m.from?.id === x.igsid && new Date(m.created_time) > desde);
     if (!resposta) continue;
     cont.blindado_responderam++;
-    const a = await meta.mensagem({ id: x.igsid }, { attachment: { type: "audio", payload: { url: AUDIO } } });
+    let a = {};
+    for (const url of AUDIOS) {
+      a = await meta.mensagem({ id: x.igsid }, { attachment: { type: "audio", payload: { url } } });
+      if (a.error) break;
+    }
     if (a.error) {
       cont.erros++;
       await mudar("conversas.json", {}, (c) => { c[conta].blindado.obs = `${agora()} áudio falhou (${a.error.message})`; }, `blindado áudio falhou: ${conta}`);
