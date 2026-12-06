@@ -84,7 +84,8 @@ export async function completar(conv, log, cont) {
       log.push(`@${conta}: BLINDADO áudio FALHOU (${a.error.message})`);
       continue;
     }
-    const l = await meta.mensagem({ id: x.igsid }, { text: LINK });
+    // link_ja: o link já foi pelo Chrome (texto passa antes de aceitar o convite; áudio não).
+    const l = b.link_ja ? {} : await meta.mensagem({ id: x.igsid }, { text: LINK });
     await mudar("conversas.json", {}, (c) => {
       const bb = c[conta].blindado;
       bb.fase = "completo"; bb.t_audio = agora(); bb.link = l.error ? null : agora();
