@@ -13,11 +13,14 @@ exatamente **AMOSTRA** em post de até 90 dias recebe, por resposta privada, o l
 > ou variação (brindado, blinda, brindando, blindada; nunca "brinde") no Reel "Terminando eu faço o pix" (id 17935867014167860,
 > `POSTS_FIXOS`) ou em post cuja legenda tenha "blindad", em até 7 dias: 1) resposta privada "Oi! Tudo bem? Diego aqui, vou te
 > enviar um áudio" com botão "Pode mandar" + "Te chamei no direct!" no comentário; 2) quando a pessoa responde no direct (botão
-> ou qualquer texto), o robô manda o áudio do Diego inteiro (1:32, https://vno-direct.vercel.app/audio/blindado-e1d10c41de.m4a,
-> hospedado no projeto vno-direct da Vercel) e o link https://vendanaobra.com.br/caderno. Duas etapas porque a resposta privada
+> ou qualquer texto), o robô manda o áudio do Diego em 2 partes, igual ao Chrome (`blindado-e1d10c41de-1.m4a` e `-2.m4a`,
+> hospedados no projeto vno-direct da Vercel) e o link https://vendanaobra.com.br/caderno. Duas etapas porque a resposta privada
 > libera UMA mensagem só. Campo `blindado.fase` da conversa: aguardando → completo. Os 23 atendidos à mão pelo Chrome em
 > 05/12 estão marcados `via: manual-claude`. Desligar: tirar o id de `POSTS_FIXOS`. Trocar o áudio: novo arquivo em
-> `vno-direct/public/audio/`, deploy da Vercel e mudar `AUDIO`.
+> `vno-direct/public/audio/`, deploy da Vercel e mudar `AUDIOS`.
+> **Diego não quer espera (05/12):** com o notebook ligado e o Claude aberto, `vno-direct/live/vigia-blindado.mjs` acorda o Claude
+> quando surge alguém em `aguardando`, e ele completa NA HORA pelo Chrome (2 áudios + link) e marca `completo`. Sem notebook, só a nuvem
+> (completa quando a pessoa responde). Conta que não aceita mensagem nova fica `so-frase`. Conferir tudo: `node auditoria-blindado.mjs`.
 
 - **30/11/2026: segunda palavra, CADERNO** (pedido do Diego). O carrossel diário das 12h20 (`canteiro-stories\carrossel_viral.py`,
   `CTA_CADERNO`) fecha com "Comenta CADERNO" no último slide e na legenda, no lugar de AMOSTRA. Quem comenta exatamente
