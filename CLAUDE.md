@@ -69,3 +69,12 @@ a mensagem "Oi! Diego aqui, tudo bem? Vi que você comentou no vídeo…" + o li
   `eval(localStorage.__codigo); __rodar()`); conversa nova troca de URL depois da 1ª mensagem, então só
   conta como feito quando mensagem E link aparecem na tela; o microfone numa 2ª aba só grava com clique
   de verdade (computer left_click), não com .click() por JS.
+
+### Armadilha paga (06/12/2026): áudio pelo Chrome antes de aceitar o convite
+O Instagram recusa mídia em conversa cujo convite ainda não foi aceito (erro 1545121, "Você poderá enviar
+mídia depois que seu convite para a conversa for aceito"). Texto e link passam; o áudio aparece enviado
+na tela, com um ícone vermelho pequeno, e NÃO chega. Conferir SEMPRE pela API (mensagem `is_unsupported`
+do vendanaobra = áudio). Se não chegou: fase volta a `aguardando` com `link_ja: true`, e manda-se o texto
+"O Instagram só libera o áudio depois que você responder aqui. Me manda um "pode mandar" que eu te envio
+na hora!". Quando a pessoa responde, o robô manda os 2 áudios pela API sem repetir o link.
+Casos: eduardolima8652, franklinsecuritytech, n_.g.a.r.c.i.a.
