@@ -55,3 +55,17 @@ exatamente **AMOSTRA** em post de até 90 dias recebe, por resposta privada, o l
   de conversa responde "o dono do tópico arquivou ou excluiu esta conversa ou o tópico não existe". O robô tratava como
   falha e tentava de novo para sempre (`erros: 1` em toda rodada desde 27/11), até o comentário passar dos 7 dias. Agora
   conta como "sem conversa" e a pessoa recebe a amostra. Qualquer outro erro da consulta continua sendo nova tentativa.
+
+## Campanha "caderno-video" (06/12/2026, pelo Chrome, uma vez só)
+
+Pedido do Diego: quem comentou UMA palavra ligada ao vídeo nos últimos 3 meses recebe, no direct,
+a mensagem "Oi! Diego aqui, tudo bem? Vi que você comentou no vídeo…" + o link do Caderno.
+- A palavra de cada vídeo sai da TRANSCRIÇÃO do vídeo (Groq whisper), não da legenda ("comenta aqui, margem").
+  Carrossel sem vídeo: a palavra da legenda. Depois o Diego mandou incluir também quem comentou "Amostra".
+- Fora: comentário longo/opinião, genérico (vdd, top, manda), quem já tinha o Caderno.
+- Resultado: 289 enviados, 9 contas que não aceitam mensagem, 1 conta não encontrada. Registro em
+  `conversas.json → <conta>.caderno_video` (não repetir).
+- Armadilhas: o Instagram web recarrega a aba a cada ~20 min (o código e a fila ficam no localStorage,
+  `eval(localStorage.__codigo); __rodar()`); conversa nova troca de URL depois da 1ª mensagem, então só
+  conta como feito quando mensagem E link aparecem na tela; o microfone numa 2ª aba só grava com clique
+  de verdade (computer left_click), não com .click() por JS.
