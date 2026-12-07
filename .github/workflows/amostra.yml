@@ -20,3 +20,4 @@ jobs:
           META_TOKEN: ${{ secrets.META_TOKEN }}
           GH_TOKEN: ${{ secrets.GH_PAT }}
           GH_REPO: diegohenriquemoraes-eng/vno-direct-estado
+          SEM_RESPOSTA_PUBLICA: "1"

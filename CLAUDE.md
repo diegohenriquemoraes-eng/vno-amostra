@@ -99,6 +99,7 @@ Casos: eduardolima8652, franklinsecuritytech, n_.g.a.r.c.i.a.
   link do BLINDADO continuam saindo deste robô.
 - As outras palavras dos vídeos (Margem, Desconto, Orçamento etc.) são da automação 235 do ChatStart (DM com o link). Este robô segue só
   com CADERNO e BLINDADO. As vigias do notebook (`vno-direct/live/vigia-*.mjs`) foram desligadas.
-- A automação 236 (IA) responde em público aos demais comentários. Se ela responder também a "Blindado"/"Caderno", tirar a resposta
-  pública daqui (`blindado.mjs` linha do `responderPublico`, `amostra.mjs`) para não sair em dobro.
+- A automação 236 (IA) responde em público a TODO comentário, inclusive "Blindado" e "Caderno" ("te chamei no direct!", visto em 07/12).
+  Por isso a resposta pública deste robô está desligada: `SEM_RESPOSTA_PUBLICA: "1"` no `amostra.yml` (`lib/meta.js`).
+- A automação 235 (palavra dos outros vídeos) manda no direct o link do RAIO-X desde 07/12 (antes, o do Caderno).
 - Estado e rotas: `Projetos\chatstart-demo-clinica\RETOMAR.md`, item 0.
