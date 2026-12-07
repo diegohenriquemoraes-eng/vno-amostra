@@ -93,3 +93,12 @@ do vendanaobra = áudio). Se não chegou: fase volta a `aguardando` com `link_ja
 "O Instagram só libera o áudio depois que você responder aqui. Me manda um "pode mandar" que eu te envio
 na hora!". Quando a pessoa responde, o robô manda os 2 áudios pela API sem repetir o link.
 Casos: eduardolima8652, franklinsecuritytech, n_.g.a.r.c.i.a.
+
+## ChatStart no Instagram (07/12/2026)
+- O direct do @vendanaobra tem o agente "Diego" do ChatStart (conta 8689) ATIVO. Ele fica em silêncio no botão "Pode mandar": o áudio e o
+  link do BLINDADO continuam saindo deste robô.
+- As outras palavras dos vídeos (Margem, Desconto, Orçamento etc.) são da automação 235 do ChatStart (DM com o link). Este robô segue só
+  com CADERNO e BLINDADO. As vigias do notebook (`vno-direct/live/vigia-*.mjs`) foram desligadas.
+- A automação 236 (IA) responde em público aos demais comentários. Se ela responder também a "Blindado"/"Caderno", tirar a resposta
+  pública daqui (`blindado.mjs` linha do `responderPublico`, `amostra.mjs`) para não sair em dobro.
+- Estado e rotas: `Projetos\chatstart-demo-clinica\RETOMAR.md`, item 0.
