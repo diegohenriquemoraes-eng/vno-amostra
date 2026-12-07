@@ -9,6 +9,8 @@ exatamente **AMOSTRA** em post de até 90 dias recebe, por resposta privada, o l
 `vendanaobra.com.br/a/<código>` (amostra grátis dos 5 passos, clique gravado no Blob do site) e
 "Te mandei no direct!" em público. A cada 10 min no GitHub Actions (repo PÚBLICO = minutos grátis).
 
+> **Preço (07/12/2026, Diego):** não existe mais Caderno separado. Quem pergunta o valor recebe o do combo, os 2 itens juntos (Caderno do Vendedor + Venda Blindada): **R$ 127,50**, pagamento único, em https://vendanaobra.com.br/caderno-do-vendedor-blindado (o /caderno redireciona para lá).
+
 > **05/12/2026, pedido do Diego: terceira palavra, BLINDADO (`blindado.mjs`), roda na nuvem por dias.** Quem comenta BLINDADO
 > ou variação (brindado, blinda, brindando, blindada; nunca "brinde") no Reel "Terminando eu faço o pix" (id 17935867014167860,
 > `POSTS_FIXOS`) ou em post cuja legenda tenha "blindad", em até 7 dias: 1) resposta privada "Oi! Tudo bem? Diego aqui, vou te
