@@ -58,6 +58,15 @@ exatamente **AMOSTRA** em post de até 90 dias recebe, por resposta privada, o l
   falha e tentava de novo para sempre (`erros: 1` em toda rodada desde 27/11), até o comentário passar dos 7 dias. Agora
   conta como "sem conversa" e a pessoa recebe a amostra. Qualquer outro erro da consulta continua sendo nova tentativa.
 
+## Respostas aos comentários antigos (07/12/2026, na nuvem)
+
+Pedido do Diego: responder todo comentário sem resposta desde 01/09 (fora quem comentou a palavra e já foi chamado no direct),
+no jeito real dele (`vno-comentarios/respostas-2026-12/ESTILO-DIEGO.md`), nunca rebatendo: polêmico recebe resposta que aponta
+para o conteúdo do perfil. Workflow manual **"Responder comentarios"** (`responder-fila.mjs`): lê `comentarios/envio.json` do repo
+de estado, publica uma resposta a cada ~45 s, grava em `comentarios/enviados.json`, pula comentário já respondido. Um disparo
+dura até 5h20; se sobrar fila, disparar de novo (`gh workflow run responder-fila.yml`). Os textos nascem em
+`vno-comentarios/respostas-2026-12/respostas.py` → `envio.json` → `node %TEMP%/sobe.mjs`.
+
 ## Campanha "caderno-video" (06/12/2026, pelo Chrome, uma vez só)
 
 Pedido do Diego: quem comentou UMA palavra ligada ao vídeo nos últimos 3 meses recebe, no direct,
