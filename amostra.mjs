@@ -31,6 +31,9 @@ const SITE = "https://vendanaobra.com.br/a/";
 // Desligado: a resposta a AMOSTRA e o comentário "Comenta AMOSTRA" nos Reels virais.
 // Religar = trocar para true.
 const AMOSTRA_LIGADA = false;
+// 07/12/2026 (Diego): Blindado e Caderno também recebem o RAIO-X primeiro, pela automação 235 do ChatStart.
+// Este robô não abre mais conversa nova; só completa (áudio + link) quem já estava em "aguardando".
+const ABERTURAS_LIGADAS = false;
 const PALAVRA_CADERNO = "caderno";
 const INICIO_CADERNO = new Date("2026-11-30T16:30:00Z");
 const SITE_CADERNO = "https://vendanaobra.com.br/c/";
@@ -217,6 +220,7 @@ export async function rodada() {
     for (const c of await comentarios(m.id)) {
       const dito = norm(c.text);
       if (blindado.postBlindado(m) && blindado.ehBlindado(c.text)) {
+        if (!ABERTURAS_LIGADAS) continue;
         const conta = (c.username || "").toLowerCase();
         if (!conta || conta === "vendanaobra" || nao.has(conta) || conv[conta]?.blindado) continue;
         if (Date.now() - new Date(c.timestamp) > DIAS_PRIVADA * DIA) continue;
@@ -229,6 +233,7 @@ export async function rodada() {
       if (!conta || conta === "vendanaobra" || nao.has(conta)) continue;
       const t = new Date(c.timestamp);
       if (dito === PALAVRA_CADERNO) {
+        if (!ABERTURAS_LIGADAS) continue;
         if (conv[conta]?.caderno || t < INICIO_CADERNO || Date.now() - t > DIAS_PRIVADA * DIA) continue;
         cont.pedidos_caderno++;
         if (await atenderCaderno(c, conta, m.shortcode, log, cont)) conv[conta] = { ...conv[conta], caderno: {} };

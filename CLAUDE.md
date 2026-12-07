@@ -101,5 +101,7 @@ Casos: eduardolima8652, franklinsecuritytech, n_.g.a.r.c.i.a.
   com CADERNO e BLINDADO. As vigias do notebook (`vno-direct/live/vigia-*.mjs`) foram desligadas.
 - A automação 236 (IA) responde em público a TODO comentário, inclusive "Blindado" e "Caderno" ("te chamei no direct!", visto em 07/12).
   Por isso a resposta pública deste robô está desligada: `SEM_RESPOSTA_PUBLICA: "1"` no `amostra.yml` (`lib/meta.js`).
-- A automação 235 (palavra dos outros vídeos) manda no direct o link do RAIO-X desde 07/12 (antes, o do Caderno).
+- A automação 235 manda no direct o link do RAIO-X para TODA palavra de vídeo, **inclusive Blindado e Caderno** (ordem do Diego, 07/12).
+  Este robô não abre mais conversa (`ABERTURAS_LIGADAS = false` no `amostra.mjs`); só completa com áudio + link quem já estava em
+  "aguardando" no BLINDADO. Para voltar ao fluxo do áudio: `true` aqui e tirar Blindado/Caderno da lista da 235.
 - Estado e rotas: `Projetos\chatstart-demo-clinica\RETOMAR.md`, item 0.
