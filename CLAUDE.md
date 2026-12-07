@@ -65,6 +65,10 @@ a mensagem "Oi! Diego aqui, tudo bem? Vi que você comentou no vídeo…" + o li
 - A palavra de cada vídeo sai da TRANSCRIÇÃO do vídeo (Groq whisper), não da legenda ("comenta aqui, margem").
   Carrossel sem vídeo: a palavra da legenda. Depois o Diego mandou incluir também quem comentou "Amostra".
 - Fora: comentário longo/opinião, genérico (vdd, top, manda), quem já tinha o Caderno.
+- 07/12/2026: o Diego quer o monitoramento CONTÍNUO, não uma vez só (a campanha ficou sem vigia de 06 a 07/12 e 7 pessoas
+  esperaram: 5 "Margem" no Reel Dgn6cnSxus6, 1 "Amostra", 1 "Cortesia"; atendidas em 07/12). Vigia local:
+  `vno-direct/live/vigia-palavras.mjs` (sai quando aparece comentário curto novo; conferir a palavra na transcrição e mandar
+  mensagem + link pelo Chrome com `__camp(u)`, depois registrar `caderno_video`).
 - Resultado: 289 enviados, 9 contas que não aceitam mensagem, 1 conta não encontrada. Registro em
   `conversas.json → <conta>.caderno_video` (não repetir).
 - Armadilhas: o Instagram web recarrega a aba a cada ~20 min (o código e a fila ficam no localStorage,
