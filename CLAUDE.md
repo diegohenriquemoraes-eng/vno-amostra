@@ -94,6 +94,8 @@ do vendanaobra = áudio). Se não chegou: fase volta a `aguardando` com `link_ja
 na hora!". Quando a pessoa responde, o robô manda os 2 áudios pela API sem repetir o link.
 Casos: eduardolima8652, franklinsecuritytech, n_.g.a.r.c.i.a.
 
+**08/12/2026, Diego: o boi de piranha do @vendanaobra passa a ser o RAIO-X.** Toda palavra de comentário (carrossel e Reels) é **RAIO X** e leva ao Raio-X grátis (vendanaobra.com.br/raio-x) pela automação do ChatStart (conta 8689). Carrossel: `CTA`/`CTA_SLIDE` em `conteudo_formatos.py` e `CTA_RAIOX` em `carrossel_viral.py`, de 09/12 em diante (o de 08/12 já tinha saído com CADERNO). Reels de 08 a 31/12 no Canteiro VNO: campo `"palavra": "RAIO X"` (o cartão mostra "No fim do vídeo, diga: comente RAIO X...") e CTA da `legenda_longa`. Pauta nova já nasce com RAIO X. **Pendente:** a automação 235 está cheia (30 palavras) e ainda não tem "raio x"; criar a automação irmã "Raio X" (raio x, raiox, raio-x, raio) exige o Chrome logado na conta 8689 (em 08/12 estava na da Perffec, 8458).
+
 ## ChatStart no Instagram (07/12/2026)
 - O direct do @vendanaobra tem o agente "Diego" do ChatStart (conta 8689) ATIVO. Ele fica em silêncio no botão "Pode mandar": o áudio e o
   link do BLINDADO continuam saindo deste robô.
