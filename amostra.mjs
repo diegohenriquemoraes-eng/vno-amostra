@@ -20,6 +20,7 @@ import { randomBytes } from "node:crypto";
 import * as meta from "./lib/meta.js";
 import { ler, mudar, anotar, agora } from "./lib/estado.js";
 import * as blindado from "./blindado.mjs";
+import { lembrar } from "./lembrete.mjs";
 
 const PALAVRA = "amostra";
 const DIA = 86400e3;
@@ -79,7 +80,7 @@ async function comentarios(id) {
   }
 }
 
-async function posts() {
+export async function posts() {
   const campos = { fields: "id,shortcode,caption,timestamp,comments_count,media_product_type", limit: "100" };
   const lista = [];
   let r = await meta.get(`${meta.IG_ID}/media`, campos);
@@ -250,6 +251,10 @@ export async function rodada() {
     if (ok) contagem[m.shortcode] = m.comments_count;
   }
   try { await blindado.completar((await ler("conversas.json", {})).dados, log, cont); } catch { cont.erros++; }
+  // Lembrete público de 2 dias do Raio-X (08/12/2026): uma vez por hora basta.
+  if (new Date().getUTCMinutes() < 10) {
+    try { const l = await lembrar(lista); cont.lembretes = l.lembrados; cont.erros += l.erros; } catch { cont.erros++; }
+  }
   if (JSON.stringify(contagem) !== antes) {
     await mudar("contagem-amostra.json", {}, (c) => { Object.assign(c, contagem); }, "contagem amostra");
   }

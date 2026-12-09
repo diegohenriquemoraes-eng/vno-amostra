@@ -96,6 +96,15 @@ Casos: eduardolima8652, franklinsecuritytech, n_.g.a.r.c.i.a.
 
 **08/12/2026, Diego: o boi de piranha do @vendanaobra passa a ser o RAIO-X.** A palavra do **carrossel** é **RAIO X** e leva ao Raio-X grátis (vendanaobra.com.br/raio-x) pela automação do ChatStart (conta 8689). Carrossel: `CTA`/`CTA_SLIDE` em `conteudo_formatos.py` e `CTA_RAIOX` em `carrossel_viral.py`, de 09/12 em diante (o de 08/12 já tinha saído com CADERNO). **Os roteiros dos Reels NÃO mudam** (Diego, 08/12: "não precisa escrever nos roteiros, só muda no carrossel"); a palavra que ele fala no vídeo já cai na automação 235, que também manda o Raio-X. A 235 está cheia (30 palavras), então em 08/12, 21h, foi criada a automação irmã **238 "RAIO X do carrossel: direct com o Raio-X"** (ativa, exata: raio x, raiox, raio-x, raio), cópia da 235 com "Vi o teu comentário no carrossel". Conferida pelo GET. Ainda não vista num comentário real.
 
+## Lembrete público de 2 dias (08/12/2026, pedido do Diego)
+`lembrete.mjs`, chamado pela rodada uma vez por hora (minuto < 10 UTC). Quem comentou uma palavra das automações 235/238
+(lista `PALAVRAS`, igual à do ChatStart: mudou lá, muda aqui) desde 07/12 18h30 UTC, há mais de 2 e menos de 7 dias, e
+não respondeu no direct depois do comentário, recebe UMA resposta pública no comentário (`TEXTOS`, 3 variações sem ponto
+final). "Respondeu" = mensagem dela depois do comentário OU duas mensagens nossas desde o comentário (a API às vezes não
+devolve a mensagem da pessoa). Até 15 por hora. Estado: `lembrete-publico.json` no repo privado; log em `log/`.
+Primeiros lembretes possíveis em 09/12 a partir das 15h30 BRT. Teste a seco de 08/12 (sem a espera): 18 candidatos,
+15 lembrariam, 3 já tinham respondido. A conferir no 1º dia: se a automação 236 (IA) responde à nossa resposta.
+
 ## ChatStart no Instagram (07/12/2026)
 - O direct do @vendanaobra tem o agente "Diego" do ChatStart (conta 8689) ATIVO. Ele fica em silêncio no botão "Pode mandar": o áudio e o
   link do BLINDADO continuam saindo deste robô.
