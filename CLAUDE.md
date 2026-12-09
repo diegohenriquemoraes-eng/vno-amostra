@@ -132,8 +132,8 @@ faz lá o que as automações 235/238/236 fazem no Instagram. Nas duas redes **n
   YT_REFRESH_VNO, ZERNIO_API_KEY, GROQ_KEY.
 - 1ª rodada (08/12): 58 comentários lidos, 12 pedidos antigos pela palavra receberam o Raio-X (9 no YouTube, 3 no TikTok) e 7
   receberam resposta da IA. O direct do TikTok (8 conversas, nenhuma de cliente) não é tocado.
-- Bios em 08/12: TikTok com a 1ª linha da bio do Instagram + 👇 (limite de 80); **o link do site sumiu ao salvar pela web** (o campo
-  "Site" só existe no app; pendente do Diego pôr vendanaobra.com.br pelo celular). YouTube: descrição nova (5 passos, Raio-X,
+- Bios em 08/12: TikTok com a 1ª linha da bio do Instagram + 👇 (limite de 80); o link do site sumiu ao salvar pela web (o campo
+  "Site" só existe no app); o Diego o repôs pelo celular em 09/12 (conferido no perfil). YouTube: descrição nova (5 passos, Raio-X,
   Método Venda Blindada) pela API e os 4 links do canal trocados no Studio (Raio-X, Método Venda Blindada, site, Instagram).
 - **09/12/2026, Diego: "responde todos, mesmo antigos".** Os 16 que tinham ficado de fora (mais de 30 dias, ou TikTok com resposta
   de terceiros) foram respondidos à mão (textos escritos pelo Claude, gravados como `tipo: manual`). Desde então o robô confere no
