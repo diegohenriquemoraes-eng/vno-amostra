@@ -101,9 +101,9 @@ const md = `# Placar AMOSTRA, ${br(ini)} a ${br(fim)}
 | Responderam a mensagem | ${responderam} | ${pct(responderam, enviadas.length)} |
 | Abriram o link da amostra (direct) | ${clicaram ?? "-"} | ${pct(clicaram, enviadas.length)} |
 | Cliques na amostra, todas as pessoas do direct | ${cl ? `${cl.total} cliques / ${cl.pessoas} códigos` : "-"} | |
-| CADERNO atendidos no direct (link do Caderno do Vendedor Blindado) | ${cadernos.length} | |
-| Abriram o link do Caderno do Vendedor Blindado (direct) | ${cadClicaram ?? "-"} | ${pct(cadClicaram, cadernos.length)} |
-| Cadernos vendidos | ${v ? v.caderno : "-"} | ${c.seguidores_novos ? (1000 * (v?.caderno || 0) / c.seguidores_novos).toFixed(2) : "-"} por 1.000 seguidores novos (régua 19/12: 1) |
+| CADERNO atendidos no direct (link do Método Venda Blindada) | ${cadernos.length} | |
+| Abriram o link do Método Venda Blindada (direct) | ${cadClicaram ?? "-"} | ${pct(cadClicaram, cadernos.length)} |
+| Método Venda Blindada vendidos | ${v ? v.caderno : "-"} | ${c.seguidores_novos ? (1000 * (v?.caderno || 0) / c.seguidores_novos).toFixed(2) : "-"} por 1.000 seguidores novos (régua 19/12: 1) |
 | Outras vendas (Kiwify) | ${v ? v.outros : "-"} | |
 
 Base de vendas atualizada em ${v?.base_atualizada || "-"} (webhook da Kiwify no ecossistema-vno).

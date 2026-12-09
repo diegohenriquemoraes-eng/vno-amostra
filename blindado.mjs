@@ -15,7 +15,7 @@ export const POSTS_FIXOS = new Set(["17935867014167860"]); // Reel "Terminando e
 export const AUDIO = "https://vno-direct.vercel.app/audio/blindado-e1d10c41de.m4a"; // inteiro (referência)
 // Igual ao que saiu pelo Chrome: o áudio em 2 partes (0:53 e 0:40), cortado numa pausa da fala.
 export const AUDIOS = [1, 2].map((n) => `https://vno-direct.vercel.app/audio/blindado-e1d10c41de-${n}.m4a`);
-export const LINK = "https://vendanaobra.com.br/caderno";
+export const LINK = "https://vendanaobra.com.br/metodo-venda-blindada";
 export const FRASE = "Oi! Tudo bem? Diego aqui, vou te enviar um áudio";
 const BOTAO = "Pode mandar";
 
@@ -93,6 +93,6 @@ export async function completar(conv, log, cont) {
       c[conta].resposta ??= (resposta.message || "").slice(0, 200);
     }, `blindado completo: ${conta}`);
     cont.blindado_audios++;
-    log.push(`@${conta}: BLINDADO respondeu, áudio enviado${l.error ? `, link FALHOU (${l.error.message})` : " + link do Caderno"}`);
+    log.push(`@${conta}: BLINDADO respondeu, áudio enviado${l.error ? `, link FALHOU (${l.error.message})` : " + link do Método Venda Blindada"}`);
   }
 }

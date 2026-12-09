@@ -56,7 +56,7 @@ export async function auditar() {
       const deles = d.msgs.filter((m) => m.from?.id !== meta.IG_ID);
       const temFrase = nossas.some((m) => /vou te enviar um [aá]udio/i.test(m.message || ""));
       const temAudio = nossas.some((m) => !m.message); // áudio chega pela API como mensagem sem texto
-      const temLink = nossas.some((m) => /vendanaobra\.com\.br\/caderno/.test(m.message || ""));
+      const temLink = nossas.some((m) => /vendanaobra\.com\.br\/(caderno|metodo-venda-blindada)/.test(m.message || ""));
       const audios = nossas.filter((m) => !m.message).length;
       const publico = (c.replies?.data || []).some((r) => r.username === "vendanaobra");
       const resumo = `@${conta} — fase: ${b?.fase || "NENHUMA"} · frase ${temFrase ? "✔" : "✘"} · áudios ${audios} · link ${temLink ? "✔" : "✘"} · "Te chamei" ${publico ? "✔" : "✘"} · respondeu ${deles.length ? "sim" : "não"}${d.erro ? ` · erro direct: ${d.erro}` : ""}`;
@@ -82,7 +82,7 @@ export async function auditar() {
     const conta = (pediu.from?.username || "").toLowerCase();
     if (vistos.has(conta)) continue;
     const temAudio = ms.some((m) => m.from?.id === meta.IG_ID && !m.message);
-    const temLink = ms.some((m) => /vendanaobra\.com\.br\/caderno/.test(m.message || ""));
+    const temLink = ms.some((m) => /vendanaobra\.com\.br\/(caderno|metodo-venda-blindada)/.test(m.message || ""));
     soDirect.push(`@${conta}: "${pediu.message}" no direct (sem comentário) · áudios ${ms.filter((m) => m.from?.id === meta.IG_ID && !m.message).length} · link ${temLink ? "✔" : "✘"}`);
   }
   linhas.push(`## Pediram BLINDADO só pelo direct (${soDirect.length})`, ...soDirect.map((l) => `- ${l}`), "");

@@ -54,8 +54,8 @@ export function texto(codigo) {
 
 export function textoCaderno(codigo) {
   return [
-    "Olá! Diego aqui\nVi que você pediu o Caderno",
-    "O Caderno do Vendedor Blindado reúne o meu método de vendas em 5 passos, com as falas prontas, e o contrato que eu uso nas minhas vendas na construção. São dois materiais, entregues na mesma compra",
+    "Olá! Diego aqui\nVi que você pediu o material",
+    "O Método Venda Blindada reúne o meu método de vendas em 5 passos, com as falas prontas, e o contrato que eu uso nas minhas vendas na construção. São dois materiais, entregues na mesma compra",
     `Aqui: ${SITE_CADERNO}${codigo}`,
     "Depois me conte qual parte da venda mais trava você hoje",
   ].join("\n\n");
