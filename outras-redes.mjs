@@ -15,7 +15,7 @@ import { ler, mudar, anotar } from "./lib/estado.js";
 import { PALAVRAS, norm } from "./lembrete.mjs";
 
 const DIA = 86400e3;
-const IA_JANELA = 30 * DIA;
+const IA_JANELA = (Number(process.env.JANELA_DIAS) || 30) * DIA;
 const POR_RODADA = Number(process.env.POR_RODADA || 12);
 const CANAL_YT = "UCU_nFNvsJfHAG2Vdfkyx1UQ";
 const ZERNIO = "https://zernio.com/api/v1";
@@ -153,12 +153,19 @@ async function comentariosTT() {
       lista.push({
         rede: "tiktok", id: c.id, post: p.id, conta: p.accountId, texto: c.message, data: new Date(c.createdTime),
         titulo: (p.content || "").slice(0, 120), meu: c.from?.username === p.accountUsername,
-        respondido: (c.replyCount || 0) > 0,   // a lista não traz as respostas: quem já tem resposta fica quieto
+        respostas: c.replyCount || 0, dono: p.accountUsername,
         podeResponder: c.canReply !== false,
       });
     }
   }
   return lista;
+}
+
+// A lista não traz as respostas: só quem tem resposta é conferido, uma chamada por comentário.
+async function jaRespondiTT(c) {
+  if (!c.respostas) return false;
+  const r = await z(`inbox/comments/${c.post}`, { accountId: c.conta, commentId: c.id, limit: 50 });
+  return (r.comments || []).some((x) => x.from?.username === c.dono);
 }
 
 async function responderTT(c, texto) {
@@ -175,12 +182,17 @@ export async function rodada() {
   // Lê o estado, responde, e só então grava o que saiu (mudar() pode repetir a função num conflito: responder lá dentro
   // mandaria duas vezes).
   const { dados: estado } = await ler("outras-redes.json", { youtube: {}, tiktok: {} });
+  // REVER=1 (pedido do Diego, 09/12/2026: "responde todos, mesmo antigos"): volta a olhar quem ficou de fora
+  if (process.env.REVER === "1") for (const rede of ["youtube", "tiktok"]) for (const [id, v] of Object.entries(estado[rede])) {
+    if (v.tipo === "antigo" || v.tipo === "sem-texto" || (rede === "tiktok" && v.tipo === "ja-tinha")) delete estado[rede][id];
+  }
   const novos = { youtube: {}, tiktok: {} };
   const feitos = [];
   let n = 0;
   for (const c of todos.sort((a, b) => a.data - b.data)) {
     if (n >= POR_RODADA) break;
     if (c.meu || estado[c.rede][c.id]) continue;
+    if (c.rede === "tiktok" && !c.meu && !estado[c.rede][c.id]) c.respondido = await jaRespondiTT(c).catch(() => true);
     if (c.respondido || c.podeResponder === false) { novos[c.rede][c.id] = { tipo: "ja-tinha", em: agora }; continue; }
     const palavra = PALAVRAS.has(norm(c.texto));
     let texto, tipo;
@@ -209,6 +221,7 @@ export async function rodada() {
     (feitos.length ? ` (${feitos.filter((f) => f.tipo === "raio-x").length} raio-x)` : "") +
     (erros.length ? `, ${erros.length} erro(s): ${erros.join(" | ")}` : ""));
   if (SECO) {
+    if (process.env.SECO_ARQUIVO) (await import("node:fs")).writeFileSync(process.env.SECO_ARQUIVO, JSON.stringify(feitos, null, 1));
     for (const f of feitos) console.log(`[${f.rede}/${f.tipo}] ${f.texto.slice(0, 80)}\n   → ${f.resposta}`);
   } else {
     await anotar(feitos.map((f) => `${f.rede} ${f.tipo}: "${f.texto.slice(0, 80)}" → "${f.resposta}"`));
