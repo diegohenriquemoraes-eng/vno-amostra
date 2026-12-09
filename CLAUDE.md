@@ -116,3 +116,22 @@ Primeiros lembretes possíveis em 09/12 a partir das 15h30 BRT. Teste a seco de 
   Este robô não abre mais conversa (`ABERTURAS_LIGADAS = false` no `amostra.mjs`); só completa com áudio + link quem já estava em
   "aguardando" no BLINDADO. Para voltar ao fluxo do áudio: `true` aqui e tirar Blindado/Caderno da lista da 235.
 - Estado e rotas: `Projetos\chatstart-demo-clinica\RETOMAR.md`, item 0.
+
+## YouTube e TikTok: robô próprio de comentários (08/12/2026, pedido do Diego)
+
+O ChatStart não conecta YouTube nem TikTok, então `outras-redes.mjs` (workflow OUTRAS REDES, minutos 7 e 37 de cada hora)
+faz lá o que as automações 235/238/236 fazem no Instagram. Nas duas redes **não existe resposta privada**: tudo é em público.
+- Leitura: YouTube pela Data API (token `YT_REFRESH_VNO`, canal UCU_nFNvsJfHAG2Vdfkyx1UQ); TikTok pelo **Zernio** (`/inbox/comments`,
+  a mesma conta que publica os vídeos lá; inbox liberado no plano grátis; limite de 60 chamadas por minuto).
+- Comentário que é a palavra do vídeo (lista `PALAVRAS` do `lembrete.mjs`, a das automações 235/238): link do Raio-X, de qualquer data.
+- Demais comentários dos últimos 30 dias: resposta curta da IA (Groq `openai/gpt-oss-120b`) com o treino `treino-comentarios.txt`
+  (cópia adaptada do da automação 236, sem "direct"); trava `travar()` recusa número, preço, link solto e texto longo.
+- Comentário já respondido pelo canal (ou com resposta, no TikTok) fica quieto. Uma resposta por comentário para sempre:
+  `outras-redes.json` no repo privado `vno-direct-estado`; o que saiu vai para `log/AAAA-MM-DD.md`.
+- Teste sem enviar: `node outras-redes.mjs --seco` (com as variáveis do workflow). Secrets novos: YT_CLIENT_ID, YT_CLIENT_SECRET,
+  YT_REFRESH_VNO, ZERNIO_API_KEY, GROQ_KEY.
+- 1ª rodada (08/12): 58 comentários lidos, 12 pedidos antigos pela palavra receberam o Raio-X (10 no YouTube, 2 no TikTok) e 7
+  receberam resposta da IA. O direct do TikTok (8 conversas, nenhuma de cliente) não é tocado.
+- Bios em 08/12: TikTok com a 1ª linha da bio do Instagram + 👇 (limite de 80); **o link do site sumiu ao salvar pela web** (o campo
+  "Site" só existe no app; pendente do Diego pôr vendanaobra.com.br pelo celular). YouTube: descrição nova (5 passos, Raio-X,
+  Método Venda Blindada) pela API e os 4 links do canal trocados no Studio (Raio-X, Método Venda Blindada, site, Instagram).
