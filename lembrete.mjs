@@ -21,9 +21,10 @@ export const PALAVRAS = new Set([
   "raio x", "raiox", "raio-x", "raio",
 ]);
 export const TEXTOS = [
-  "O teu Raio-X grátis está lá no direct, são só 15 perguntas",
-  "Passando para lembrar: o teu Raio-X grátis está esperando no direct",
-  "Ainda dá tempo: o teu Raio-X grátis continua lá no direct",
+  // 11/12/2026: o direct pede SIM antes do link; o texto serve para quem recebeu o convite e para quem já recebeu o link
+  "O teu Raio-X grátis está lá no direct: é só me responder por lá",
+  "Passando para lembrar: te chamei no direct para o teu Raio-X grátis",
+  "Ainda dá tempo: me responde no direct que o teu Raio-X grátis sai na hora",
 ];
 export const norm = (t) => (t || "").normalize("NFD").replace(/\p{Mn}/gu, "").toLowerCase()
   .replace(/[^a-z0-9 -]/g, " ").replace(/\s+/g, " ").trim();
