@@ -24,9 +24,9 @@ const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
 
 export const TEXTO_RAIOX = {
   youtube: "Aqui está o Raio-X grátis da Venda na Obra: https://vendanaobra.com.br/raio-x\n\n" +
-    "São 15 perguntas, e ele te mostra em qual dos 5 passos a tua venda trava",
+    "São 10 perguntas, e ele te mostra em qual dos 5 passos a tua venda trava",
   tiktok: "O Raio-X grátis da Venda na Obra está em vendanaobra.com.br/raio-x\n\n" +
-    "São 15 perguntas, e ele te mostra em qual dos 5 passos a tua venda trava",
+    "São 10 perguntas, e ele te mostra em qual dos 5 passos a tua venda trava",
 };
 
 // ---------- IA (Groq) ----------
