@@ -1,5 +1,10 @@
 # vno-amostra — robô da palavra CADERNO do @vendanaobra (AMOSTRA encerrada em 01/12/2026)
 
+> **15/12/2026, ordem do Diego: ROBÔ DESLIGADO.** Workflows AMOSTRA (CADERNO, BLINDADO e lembrete público do Raio-X no
+> Instagram), OUTRAS REDES (YouTube e TikTok) e Responder comentarios em `disabled_manually` (`gh workflow disable`); nada
+> apagado. As automações 235/236/238 e o agente Diego do ChatStart foram desligados no mesmo dia. Religar: `gh workflow enable <arquivo>.yml`.
+> O resto deste arquivo é o desenho de quando estava no ar.
+
 > **01/12/2026, pedido do Diego:** a AMOSTRA foi encerrada. O robô só responde CADERNO (carrossel diário).
 > Desligados: a resposta a AMOSTRA e o comentário "Comenta AMOSTRA" nos Reels virais (`AMOSTRA_LIGADA = false` em `amostra.mjs`)
 > e o workflow "Placar AMOSTRA". O resto deste arquivo descreve o desenho de 23/11 a 30/11.
