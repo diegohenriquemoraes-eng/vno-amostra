@@ -1,7 +1,8 @@
 name: Direct do convite
+# Roda em ciclo: confere a cada 3 min por ~5h30 e, no fim, dispara a si mesmo (o agendamento do GitHub atrasa horas).
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "7 */6 * * *"
   workflow_dispatch:
 concurrency:
   group: direct-convite
@@ -9,14 +10,25 @@ concurrency:
 jobs:
   rodada:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 345
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node direct-convite.mjs
+      - name: Ciclo
+        run: |
+          fim=$(( $(date +%s) + 330*60 ))
+          while [ $(date +%s) -lt $fim ]; do
+            node direct-convite.mjs || true
+            sleep 180
+          done
         env:
           META_TOKEN: ${{ secrets.META_TOKEN }}
           GH_TOKEN: ${{ secrets.GH_PAT }}
           GH_REPO: diegohenriquemoraes-eng/vno-direct-estado
+      - name: Próxima volta
+        if: always()
+        run: gh workflow run direct-convite.yml -R ${{ github.repository }}
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
