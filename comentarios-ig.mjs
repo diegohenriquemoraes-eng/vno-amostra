@@ -1,6 +1,6 @@
 // Comentários do Instagram @vendanaobra, direto pela Graph API (26/12/2026, pedido do Diego).
-// O ChatStart parou de receber os comentários em 15/12/2026 (automações 235/236/238/258 ligadas, "conectada: true" e zero
-// execuções), então este robô faz o mesmo serviço sem depender dele:
+// O ChatStart foi desligado em 15/12/2026 e, religado em 21/12, não executou mais nada (automações 235/236/238/258 ligadas,
+// "conectada: true" e zero execuções), então este robô faz o mesmo serviço sem depender dele:
 //   - palavra do vídeo → convite do Raio-X no direct (resposta privada) + "te chamei no direct!" em público;
 //   - demais comentários e réplicas → resposta curta da IA no tom do Diego (treino no repo privado: treino-instagram.txt).
 // Quem responde o convite é atendido pelo direct-convite.mjs (SIM → Raio-X → nota → Método).

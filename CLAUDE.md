@@ -1,7 +1,7 @@
 # vno-amostra — robô da palavra CADERNO do @vendanaobra (AMOSTRA encerrada em 01/12/2026)
 
-> **26/12/2026: comentários do Instagram agora são deste robô (`comentarios-ig.mjs`), no lugar do ChatStart.** O ChatStart parou de
-> receber os comentários em 15/12, 12h09 (automações ligadas, "conectada: true", zero execuções). O workflow **Direct do convite** roda em
+> **26/12/2026: comentários do Instagram agora são deste robô (`comentarios-ig.mjs`), no lugar do ChatStart.** O ChatStart foi
+> desligado em 15/12 (ordem do Diego) e, religado em 21/12, nunca mais executou nada (automações ligadas, "conectada: true", zero execuções). O workflow **Direct do convite** roda em
 > ciclo (cerca de 3 min entre voltas) e faz tudo pela Graph API: palavra do vídeo → convite do Raio-X no direct + "te chamei no direct!"; demais comentários e
 > réplicas → IA da Groq com `treino-instagram.txt` (repo privado; mudou o treino do ChatStart, copiar para lá) e trava (`trava.mjs`).
 > SIM → Raio-X → nota → Método continua no `direct-convite.mjs`. Regras: age 4 min depois do comentário e só se o @vendanaobra não
