@@ -25,10 +25,10 @@
 > **Limite da Meta:** tocar em link não abre a janela de 24 h, só mensagem da pessoa abre. Quem nunca escreveu entra em `fila: "solucao"` e recebe pelo Chrome.
 > **Cobrança de 24 h (27/12):** quem não respondeu nem fez o Raio-X recebe UM "Oi! Deu certo?" pelo Chrome. Tarefa local `direct-raiox-vno` (10h22, 13h22, 16h22, 20h22,
 > 22h22; até 8 por vez, 30 por dia), fila em `cobranca.mjs` (proximos, marcar, placar). Aviso do Instagram para as duas rotinas (`retribuir.py bloqueio`).
-> **EM TESTE (27/12): convite de um toque** (`conviteToque`, quick reply "Quero o Raio-X"). O toque vira mensagem da pessoa e abre a janela: link e solução saem pela
-> nuvem, sem o Chrome. Só para as contas em `toque` no `roteiros.json` privado (hoje, a conta de teste do Diego, sem espera e sem a trava de 24 h). Aprovado pelo Diego:
-> trocar `toque` para "todos", sem mexer no código. Reprovado: apagar `toque`.
-> **Teste completo aprovado na prática em 27/12:** comentário 1h14, convite 1h18, toque 1h19, link 1h20, perguntas prontas 1h23, solução 1h27, tudo pela nuvem. Falta o Diego decidir se liga para todos.
+> **Convite de um toque, LIGADO PARA TODOS em 27/12, 1h27 (aprovado pelo Diego):** `conviteToque`, quick reply "Quero o Raio-X". O toque vira mensagem da pessoa e abre a
+> janela: link e solução saem pela nuvem, sem o Chrome. Chave: `toque: "todos"` no `roteiros.json` privado (lista de contas = só elas, sem espera nem trava de 24 h; apagar =
+> volta o botão de link). Teste real: comentário 1h14, convite 1h18, toque 1h19, link 1h20, perguntas prontas 1h23, solução 1h27.
+> **Régua em 03/01/2027:** de quem recebeu com `toque: true` no `direct-convite/estado.json`, quantos têm `link` (tocaram) e quantos têm `resp` (terminaram), contra os 34 do convite antigo de 26/12.
 > Teste sem enviar: `node comentarios-ig.mjs --seco`. Desligar: `gh workflow disable direct-convite.yml` (para também o SIM) e cancelar a rodada em curso.
 
 > **15/12/2026, ordem do Diego: ROBÔ DESLIGADO.** Workflows AMOSTRA (CADERNO, BLINDADO e lembrete público do Raio-X no
