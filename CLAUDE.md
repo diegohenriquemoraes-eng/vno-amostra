@@ -25,7 +25,10 @@
 > **Limite da Meta:** tocar em link não abre a janela de 24 h, só mensagem da pessoa abre. Quem nunca escreveu entra em `fila: "solucao"` e recebe pelo Chrome.
 > **Cobrança de 24 h (27/12):** quem não respondeu nem fez o Raio-X recebe UM "Oi! Deu certo?" pelo Chrome. Tarefa local `direct-raiox-vno` (10h22, 13h22, 16h22, 20h22,
 > 22h22; até 8 por vez, 30 por dia), fila em `cobranca.mjs` (proximos, marcar, placar). Aviso do Instagram para as duas rotinas (`retribuir.py bloqueio`).
-> **Convite de um toque, LIGADO PARA TODOS em 27/12, 1h27 (aprovado pelo Diego):** `conviteToque`, quick reply "Quero o Raio-X". O toque vira mensagem da pessoa e abre a
+> **VALE AGORA (27/12, 10h23, pedido do Diego): a 1ª mensagem já leva o botão "Fazer o Raio-X" com o link** (`conviteBotao`), sem pedir SIM nem toque antes. A chave `toque` saiu do
+> `roteiros.json` privado. Custo: tocar em link não abre a janela, então a solução de quem não escreveu sai pelo Chrome (`fila: "solucao"`, tarefa `direct-raiox-vno`).
+> Números do convite de um toque, de 1h27 a 10h23: 7 seguidores receberam, 4 tocaram e 2 terminaram o Raio-X. Comparar com o botão de link em 03/01/2027.
+> **Convite de um toque, ligado de 1h27 a 10h23 de 27/12 (desligado):** `conviteToque`, quick reply "Quero o Raio-X". O toque vira mensagem da pessoa e abre a
 > janela: link e solução saem pela nuvem, sem o Chrome. Chave: `toque: "todos"` no `roteiros.json` privado (lista de contas = só elas, sem espera nem trava de 24 h; apagar =
 > volta o botão de link). Teste real: comentário 1h14, convite 1h18, toque 1h19, link 1h20, perguntas prontas 1h23, solução 1h27.
 > **Link em botão (27/12):** depois do SIM ou do toque, o link e o lembrete de 23 h vão numa mensagem só com o botão "Fazer o Raio-X" (`botaoRaioX`); recusado = texto.

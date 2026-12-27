@@ -43,7 +43,7 @@ export const conviteBotao = (tipo, cod) => ({ attachment: { type: "template", pa
     "É só tocar no botão 👇",
   buttons: [{ type: "web_url", url: linkRaioX(cod), title: "Fazer o Raio-X" }] } } });
 
-// TESTE de 27/12/2026: convite de um toque. O toque em "Quero o Raio-X" posta uma mensagem da pessoa, o que abre a janela de 24 h: o
+// Convite de um toque: DESLIGADO em 27/12/2026, 10h23 (o Diego quer o botão do Raio-X já na 1ª mensagem). O toque em "Quero o Raio-X" posta uma mensagem da pessoa, o que abre a janela de 24 h: o
 // direct-convite.mjs manda o link e, no fim, a solução pela nuvem. O botão de toque só aparece no celular, por isso o texto aceita QUERO.
 // Quem recebe: `toque` no roteiros.json do repo privado (lista de contas de teste, sem a trava de 24 h, ou "todos").
 export const conviteToque = (tipo) => ({
