@@ -14,6 +14,7 @@ import * as meta from "./lib/meta.js";
 import { ler, mudar, anotar } from "./lib/estado.js";
 import { PALAVRAS, norm } from "./lembrete.mjs";
 import { travar } from "./trava.mjs";
+import { novoCodigo, linkRaioX } from "./raiox.mjs";
 
 const SECO = process.argv.includes("--seco");
 const DIA = 86400e3, MIN = 60e3;
@@ -32,16 +33,15 @@ export const convite = (tipo) => "Oi! Diego aqui, tudo bem?\n\n" +
   `Vi o teu comentário no ${tipo === "FEED" ? "carrossel" : "vídeo"}.\n\n` +
   "Tenho um diagnóstico grátis que mostra em qual dos 5 passos da venda a tua empresa mais perde: o Raio-X da Venda na Obra.\n\n" +
   "Quer que eu te mande? Responde SIM aqui.";
-// 27/12/2026, pedido do Diego (modelo do Thiago Concer): botão que abre o Raio-X direto, sem pedir SIM. Quem voltar com a nota é
-// atendido pelo direct-convite.mjs. Se a Meta recusar o botão, sai o convite antigo em texto.
-export const RAIOX = "https://vendanaobra.com.br/raio-x?utm_source=instagram&utm_medium=direct&utm_campaign=botao";
-export const conviteBotao = (tipo) => ({ attachment: { type: "template", payload: { template_type: "button",
+// 27/12/2026, pedido do Diego (modelo do Thiago Concer): botão que abre o Raio-X direto, sem pedir SIM. O link é só da pessoa:
+// quando ela termina as perguntas, o direct-convite.mjs lê a nota e manda a solução. Botão recusado = convite antigo em texto.
+export const conviteBotao = (tipo, cod) => ({ attachment: { type: "template", payload: { template_type: "button",
   text: "Oi! Diego aqui, tudo bem?\n\n" +
     `Vi o teu comentário no ${tipo === "FEED" ? "carrossel" : "vídeo"}.\n\n` +
     "Descobre em qual dos 5 passos da venda a tua empresa mais perde. É grátis, são 10 perguntas.\n\n" +
-    "Depois me conta aqui a tua nota, que eu te mando o conteúdo certo para o teu caso.\n\n" +
+    "Assim que terminar, eu te mando aqui a solução para o teu ponto mais fraco.\n\n" +
     "É só tocar no botão 👇",
-  buttons: [{ type: "web_url", url: RAIOX, title: "Fazer o Raio-X" }] } } });
+  buttons: [{ type: "web_url", url: linkRaioX(cod), title: "Fazer o Raio-X" }] } } });
 
 // O que falta responder num comentário: null, {alvo, texto, replica}
 export function pendencia(c, agora) {
@@ -150,7 +150,8 @@ export async function rodada() {
         const recente = Object.values(feitos).some((x) => x.conta === conta && x.dm === true && Date.now() - x.em < DIA);
         if (f.dm === undefined && recente) f.dm = "ja";
         if (f.dm === undefined && !SECO) {
-          let r = await meta.mensagem({ comment_id: c.id }, conviteBotao(m.media_product_type));
+          const cod = novoCodigo();
+          let r = await meta.mensagem({ comment_id: c.id }, conviteBotao(m.media_product_type, cod));
           f.botao = !r.error;
           if (r.error) {
             log.push(`@${conta}: botão recusado (${r.error.message}), convite em texto`);
@@ -161,7 +162,7 @@ export async function rodada() {
           if (r.error) { f.erro = r.error.message; cont.sem_direct++; }
           else {
             cont.convites++;
-            await mudar("direct-convite/estado.json", {}, (d) => { d[r.recipient_id] = { u: conta, visto: Date.now(), criado: Date.now() }; }, "convite do Raio-X");
+            await mudar("direct-convite/estado.json", {}, (d) => { d[r.recipient_id] = { u: conta, cod, visto: Date.now(), criado: Date.now() }; }, "convite do Raio-X");
           }
           feitos[id] = f;
           await mudar("comentarios-ig.json", {}, (d) => { d[id] = f; }, "comentário: direct");

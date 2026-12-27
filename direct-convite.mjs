@@ -2,7 +2,11 @@
 // então o agente Diego do ChatStart não as enxerga). Mesmas regras do agente (pedido do Diego, 21/12/2026):
 // SIM → link do Raio-X e pedido da nota; nota → solução pela faixa + Método + link; "não" → "Tranquilo! Tamo junto.";
 // sem nota 23 h depois do link → UM lembrete e nunca mais. Qualquer outra coisa fica para o Diego. Logs: só contagens.
+// 27/12/2026 (pedido do Diego): ninguém precisa contar a nota. Cada pessoa tem um link só dela (raiox.mjs) e, quando ela termina as
+// perguntas, o robô manda a solução do ponto mais fraco + o link do Método. A Meta só deixa a API escrever a quem escreveu nas últimas
+// 24 h: sem isso, a solução entra na fila do Chrome (`fila: "solucao"`), que a rotina local entrega (cobranca.mjs).
 import { ler, mudar } from "./lib/estado.js";
+import { lerBlob, solucao, novoCodigo, linkRaioX } from "./raiox.mjs";
 const A = "https://graph.facebook.com/v21.0", PAGE = "1272959582565285", EU = "17841470188725651";
 const T = process.env.META_TOKEN;
 const H = 3600e3;
@@ -16,8 +20,8 @@ const envia = async (id, textos) => {
   }
   return true;
 };
-const LINK_RAIOX = ["Aqui está:", "https://vendanaobra.com.br/raio-x", "São 10 perguntas. Depois me conta aqui a tua nota, que eu te mando o conteúdo certo para o teu caso."];
-const LEMBRETE = ["Oi! Deu certo fazer o Raio-X?\n\nMe conta aqui a tua nota. É com ela que eu enxergo onde a tua venda está travando e te mostro o caminho para vender mais."];
+const linkDela = (cod) => ["Aqui está:", linkRaioX(cod), "São 10 perguntas. Assim que terminar, eu te mando aqui a solução para o teu ponto mais fraco."];
+const lembrete = (cod) => ["Oi! Deu certo fazer o Raio-X?\n\nSão 10 perguntas, e assim que terminar eu te mando aqui a solução para o teu ponto mais fraco.", linkRaioX(cod)];
 const FAIXA = (n) => n < 40
   ? `Com ${n}, a tua venda ainda está no improviso, e o improviso cobra caro: o orçamento sai sem conversa e ninguém marca o retorno.`
   : n < 70 ? `Com ${n}, a tua empresa já tem meio processo, e o dinheiro escapa nas emendas: proposta que sai sem próxima ação e cliente que some no "vou pensar".`
@@ -38,9 +42,18 @@ const SIM = /^\s*(sim|s|quero|quero sim|manda|pode mandar|pode enviar|pode ser|b
 const NAO = /^\s*(n[aã]o|agora n[aã]o|nao obrigad|não obrigad|sem interesse)/i;
 
 const { dados: est } = await ler("direct-convite/estado.json", {});
-const mud = {}; const cont = { link: 0, metodo: 0, nao: 0, lembrete: 0, outros: 0, erro: 0 };
+const blob = (await lerBlob()) || {};
+const mud = {}; const cont = { solucao: 0, fila: 0, link: 0, metodo: 0, nao: 0, lembrete: 0, outros: 0, erro: 0 };
 for (const [id, e] of Object.entries(est)) {
   if (e.fim) continue;
+  // terminou o Raio-X: 2 minutos para ver o resultado na tela e a solução vai para o direct
+  const feito = e.cod && blob[e.cod];
+  if (feito?.resp && !e.fila) {
+    if (Date.now() - feito.em < 2 * 60e3) continue;
+    if (await envia(id, solucao(feito.resp))) { mud[id] = { ...e, resp: feito.resp, etapa: "metodo", solucao: Date.now(), fim: true }; cont.solucao++; }
+    else { mud[id] = { ...e, resp: feito.resp, fila: "solucao" }; cont.fila++; }
+    continue;
+  }
   if (e.criado && Date.now() - Math.max(e.criado, e.visto || 0) > 14 * 24 * H) continue;   // sem movimento há 14 dias: para de consultar
   const r = await (await fetch(`${A}/${PAGE}/conversations?platform=instagram&user_id=${id}&fields=messages.limit(15){from,message,created_time}&access_token=${pag}`)).json();
   const msgs = (r.data?.[0]?.messages?.data || []).map((m) => ({ eu: m.from?.id === EU || m.from?.username === "vendanaobra", t: (m.message || "").trim(), ts: Date.parse(m.created_time) }));
@@ -50,13 +63,16 @@ for (const [id, e] of Object.entries(est)) {
   if (!ult.eu && ult.ts > (e.visto || 0)) {
     novo.visto = ult.ts;
     const num = ult.t.match(/\b(100|[1-9]?\d)\b/);
-    if (e.etapa === "link" || e.etapa === "lembrete") {
+    const cod = (novo.cod ||= novoCodigo());
+    if (e.fila === "solucao") {   // escreveu antes de a rotina do Chrome entregar: a janela abriu
+      if (await envia(id, solucao(e.resp))) { novo.etapa = "metodo"; novo.solucao = Date.now(); novo.fim = true; delete novo.fila; cont.solucao++; } else cont.erro++;
+    } else if (e.etapa === "link" || e.etapa === "lembrete") {
       if (num) { if (await envia(id, respostaNota(+num[1], ult.t.toLowerCase()))) { novo.etapa = "metodo"; novo.fim = true; cont.metodo++; } else cont.erro++; }
       else if (NAO.test(ult.t)) { if (await envia(id, ["Tranquilo! Tamo junto."])) { novo.fim = true; cont.nao++; } else cont.erro++; }
       else cont.outros++;
     } else if (!e.etapa) {
       if (num && !SIM.test(ult.t)) { if (await envia(id, respostaNota(+num[1], ult.t.toLowerCase()))) { novo.etapa = "metodo"; novo.fim = true; cont.metodo++; } else cont.erro++; }
-      else if (SIM.test(ult.t)) { if (await envia(id, LINK_RAIOX)) { novo.etapa = "link"; novo.link = Date.now(); cont.link++; } else cont.erro++; }
+      else if (SIM.test(ult.t)) { if (await envia(id, linkDela(cod))) { novo.etapa = "link"; novo.link = Date.now(); cont.link++; } else cont.erro++; }
       else if (NAO.test(ult.t)) { if (await envia(id, ["Tranquilo! Tamo junto."])) { novo.fim = true; cont.nao++; } else cont.erro++; }
       else cont.outros++;
     }
@@ -64,10 +80,21 @@ for (const [id, e] of Object.entries(est)) {
     const ultDela = msgs.find((m) => !m.eu)?.ts || 0;
     const desdeLink = Date.now() - (e.link || ult.ts);
     if (desdeLink >= 23 * H && Date.now() - ultDela < 24 * H) {
-      if (await envia(id, LEMBRETE)) { novo.lembrete = Date.now(); novo.etapa = "lembrete"; cont.lembrete++; } else cont.erro++;
+      novo.cod ||= novoCodigo();
+      if (await envia(id, lembrete(novo.cod))) { novo.lembrete = Date.now(); novo.etapa = "lembrete"; cont.lembrete++; } else cont.erro++;
     } else if (Date.now() - ultDela >= 24 * H) { novo.lembrete = "fora da janela"; novo.etapa = "lembrete"; }
   }
   if (JSON.stringify(novo) !== JSON.stringify(e)) mud[id] = novo;
 }
-if (Object.keys(mud).length) await mudar("direct-convite/estado.json", {}, (d) => { Object.assign(d, mud); }, "direct do convite");
+if (Object.keys(mud).length) await mudar("direct-convite/estado.json", {}, (d) => {
+  // só o que mudou nesta volta: a rotina do Chrome (cobranca.mjs) grava no mesmo arquivo
+  for (const [id, n] of Object.entries(mud)) {
+    const antes = est[id];
+    d[id] ??= {};
+    for (const k of new Set([...Object.keys(antes), ...Object.keys(n)])) {
+      if (!(k in n)) delete d[id][k];
+      else if (n[k] !== antes[k]) d[id][k] = n[k];
+    }
+  }
+}, "direct do convite");
 console.log(JSON.stringify(cont));
