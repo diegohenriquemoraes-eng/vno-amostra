@@ -5,7 +5,7 @@ Estado: retribuir.json no repo privado vno-direct-estado (nunca aqui: este repo 
   python retribuir.py marcar <conta> pulado "<motivo>"
   python retribuir.py bloqueio "<aviso>"    → para tudo até o Diego liberar
   python retribuir.py placar"""
-import base64, json, subprocess, sys
+import base64, json, subprocess, sys, time
 from datetime import datetime, timedelta, timezone
 sys.stdout.reconfigure(encoding="utf-8")
 CAM = "repos/diegohenriquemoraes-eng/vno-direct-estado/contents/retribuir.json"
@@ -18,8 +18,9 @@ def gh(*a, entrada=None):
     return r.stdout
 
 def ler():
-    sha = json.loads(gh(CAM))["sha"]
-    return json.loads(gh("-H", "Accept: application/vnd.github.raw", CAM)), sha
+    # conteúdo e sha na MESMA leitura: em duas, um registro podia sumir
+    r = json.loads(gh(CAM))
+    return json.loads(base64.b64decode(r["content"])), r["sha"]
 
 def gravar(d, sha, msg):
     corpo = {"message": msg, "sha": sha, "content": base64.b64encode(json.dumps(d, ensure_ascii=False, indent=1).encode()).decode()}
@@ -28,6 +29,14 @@ def gravar(d, sha, msg):
 def feitos_hoje(d): return sum(1 for k, x in d.items() if k != "_bloqueio" and x["status"] == "feito" and x.get("em") == HOJE)
 
 cmd, *a = sys.argv[1:] or ["placar"]
+# 409 = o GitHub ainda não assentou a gravação anterior: reler tudo e tentar de novo
+if cmd in ("marcar", "bloqueio") and "--uma" not in a:
+    for i in range(5):
+        r = subprocess.run([sys.executable, __file__, cmd, *a, "--uma"], capture_output=True, text=True, encoding="utf-8")
+        if "HTTP 409" not in r.stderr: break
+        time.sleep(2 + i * 2)
+    print((r.stdout + r.stderr).strip()); sys.exit(r.returncode)
+a = [x for x in a if x != "--uma"]
 d, sha = ler()
 if cmd == "proximos":
     if d.get("_bloqueio"): raise SystemExit("PARADO por aviso do Instagram: " + d["_bloqueio"])
