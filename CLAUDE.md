@@ -28,6 +28,7 @@
 > **Convite de um toque, LIGADO PARA TODOS em 27/12, 1h27 (aprovado pelo Diego):** `conviteToque`, quick reply "Quero o Raio-X". O toque vira mensagem da pessoa e abre a
 > janela: link e solução saem pela nuvem, sem o Chrome. Chave: `toque: "todos"` no `roteiros.json` privado (lista de contas = só elas, sem espera nem trava de 24 h; apagar =
 > volta o botão de link). Teste real: comentário 1h14, convite 1h18, toque 1h19, link 1h20, perguntas prontas 1h23, solução 1h27.
+> **Link em botão (27/12):** depois do SIM ou do toque, o link e o lembrete de 23 h vão numa mensagem só com o botão "Fazer o Raio-X" (`botaoRaioX`); recusado = texto.
 > **Régua em 03/01/2027:** de quem recebeu com `toque: true` no `direct-convite/estado.json`, quantos têm `link` (tocaram) e quantos têm `resp` (terminaram), contra os 34 do convite antigo de 26/12.
 > Teste sem enviar: `node comentarios-ig.mjs --seco`. Desligar: `gh workflow disable direct-convite.yml` (para também o SIM) e cancelar a rodada em curso.
 

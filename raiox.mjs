@@ -7,6 +7,11 @@ import { randomInt } from "node:crypto";
 const LETRAS = "abcdefghjkmnpqrstuvwxyz23456789";
 export const novoCodigo = () => Array.from({ length: 8 }, () => LETRAS[randomInt(LETRAS.length)]).join("");
 export const linkRaioX = (cod) => `https://vendanaobra.com.br/x/${cod}`;
+export const TXT_FIM = "São 10 perguntas. Assim que terminar, eu te mando aqui a solução para o teu ponto mais fraco.";
+export const TXT_LINK = "Aqui está o teu Raio-X.\n\n" + TXT_FIM + "\n\nÉ só tocar no botão 👇";
+export const TXT_LEMBRETE = "Oi! Deu certo fazer o Raio-X?\n\nSão 10 perguntas, e assim que terminar eu te mando aqui a solução para o teu ponto mais fraco.";
+export const botaoRaioX = (text, cod) => ({ attachment: { type: "template", payload: { template_type: "button", text,
+  buttons: [{ type: "web_url", url: linkRaioX(cod), title: "Fazer o Raio-X" }] } } });
 export const LINK_METODO = "https://vendanaobra.com.br/metodo-venda-blindada?src=direct";
 
 const PASSO = ["Atração", "Atração", "Conexão", "Conexão", "Diagnóstico", "Diagnóstico", "Oferta", "Oferta", "Decisão", "Decisão"];

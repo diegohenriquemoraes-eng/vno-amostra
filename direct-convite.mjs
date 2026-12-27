@@ -6,7 +6,7 @@
 // perguntas, o robô manda a solução do ponto mais fraco + o link do Método. A Meta só deixa a API escrever a quem escreveu nas últimas
 // 24 h: sem isso, a solução entra na fila do Chrome (`fila: "solucao"`), que a rotina local entrega (cobranca.mjs).
 import { ler, mudar } from "./lib/estado.js";
-import { lerBlob, solucao, novoCodigo, linkRaioX } from "./raiox.mjs";
+import { lerBlob, solucao, novoCodigo, linkRaioX, botaoRaioX, TXT_FIM, TXT_LINK, TXT_LEMBRETE } from "./raiox.mjs";
 const A = "https://graph.facebook.com/v21.0", PAGE = "1272959582565285", EU = "17841470188725651";
 const T = process.env.META_TOKEN;
 const H = 3600e3;
@@ -14,14 +14,15 @@ const pag = (await (await fetch(`${A}/me/accounts?fields=id,access_token&access_
 const envia = async (id, textos) => {
   for (const t of textos) {
     const r = await (await fetch(`${A}/${PAGE}/messages`, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams({ recipient: JSON.stringify({ id }), message: JSON.stringify({ text: t }), access_token: pag }) })).json();
+      body: new URLSearchParams({ recipient: JSON.stringify({ id }), message: JSON.stringify(typeof t === "string" ? { text: t } : t), access_token: pag }) })).json();
     if (!r.message_id) return false;
     await new Promise((s) => setTimeout(s, 1500));
   }
   return true;
 };
-const linkDela = (cod) => ["Aqui está:", linkRaioX(cod), "São 10 perguntas. Assim que terminar, eu te mando aqui a solução para o teu ponto mais fraco."];
-const lembrete = (cod) => ["Oi! Deu certo fazer o Raio-X?\n\nSão 10 perguntas, e assim que terminar eu te mando aqui a solução para o teu ponto mais fraco.", linkRaioX(cod)];
+// 27/12/2026 (pedido do Diego): o link vai em botão, numa mensagem só (raiox.mjs → botaoRaioX). Botão recusado = os textos de antes.
+const enviaLink = async (id, cod) => await envia(id, [botaoRaioX(TXT_LINK, cod)]) || envia(id, ["Aqui está:", linkRaioX(cod), TXT_FIM]);
+const enviaLembrete = async (id, cod) => await envia(id, [botaoRaioX(TXT_LEMBRETE, cod)]) || envia(id, [TXT_LEMBRETE, linkRaioX(cod)]);
 const FAIXA = (n) => n < 40
   ? `Com ${n}, a tua venda ainda está no improviso, e o improviso cobra caro: o orçamento sai sem conversa e ninguém marca o retorno.`
   : n < 70 ? `Com ${n}, a tua empresa já tem meio processo, e o dinheiro escapa nas emendas: proposta que sai sem próxima ação e cliente que some no "vou pensar".`
@@ -72,7 +73,7 @@ for (const [id, e] of Object.entries(est)) {
       else cont.outros++;
     } else if (!e.etapa) {
       if (num && !SIM.test(ult.t)) { if (await envia(id, respostaNota(+num[1], ult.t.toLowerCase()))) { novo.etapa = "metodo"; novo.fim = true; cont.metodo++; } else cont.erro++; }
-      else if (SIM.test(ult.t)) { if (await envia(id, linkDela(cod))) { novo.etapa = "link"; novo.link = Date.now(); cont.link++; } else cont.erro++; }
+      else if (SIM.test(ult.t)) { if (await enviaLink(id, cod)) { novo.etapa = "link"; novo.link = Date.now(); cont.link++; } else cont.erro++; }
       else if (NAO.test(ult.t)) { if (await envia(id, ["Tranquilo! Tamo junto."])) { novo.fim = true; cont.nao++; } else cont.erro++; }
       else cont.outros++;
     }
@@ -81,7 +82,7 @@ for (const [id, e] of Object.entries(est)) {
     const desdeLink = Date.now() - (e.link || ult.ts);
     if (desdeLink >= 23 * H && Date.now() - ultDela < 24 * H) {
       novo.cod ||= novoCodigo();
-      if (await envia(id, lembrete(novo.cod))) { novo.lembrete = Date.now(); novo.etapa = "lembrete"; cont.lembrete++; } else cont.erro++;
+      if (await enviaLembrete(id, novo.cod)) { novo.lembrete = Date.now(); novo.etapa = "lembrete"; cont.lembrete++; } else cont.erro++;
     } else if (Date.now() - ultDela >= 24 * H) { novo.lembrete = "fora da janela"; novo.etapa = "lembrete"; }
   }
   if (JSON.stringify(novo) !== JSON.stringify(e)) mud[id] = novo;
