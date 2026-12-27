@@ -43,6 +43,18 @@ export const conviteBotao = (tipo, cod) => ({ attachment: { type: "template", pa
     "É só tocar no botão 👇",
   buttons: [{ type: "web_url", url: linkRaioX(cod), title: "Fazer o Raio-X" }] } } });
 
+// TESTE de 27/12/2026: convite de um toque. O toque em "Quero o Raio-X" posta uma mensagem da pessoa, o que abre a janela de 24 h: o
+// direct-convite.mjs manda o link e, no fim, a solução pela nuvem. O botão de toque só aparece no celular, por isso o texto aceita QUERO.
+// Quem recebe: `toque` no roteiros.json do repo privado (lista de contas de teste, sem a trava de 24 h, ou "todos").
+export const conviteToque = (tipo) => ({
+  text: "Oi! Diego aqui, tudo bem?\n\n" +
+    `Vi o teu comentário no ${tipo === "FEED" ? "carrossel" : "vídeo"}.\n\n` +
+    "Descobre em qual dos 5 passos da venda a tua empresa mais perde. É grátis, são 10 perguntas.\n\n" +
+    "Assim que terminar, eu te mando aqui a solução para o teu ponto mais fraco.\n\n" +
+    "Toca no botão aqui embaixo ou responde QUERO 👇",
+  quick_replies: [{ content_type: "text", title: "Quero o Raio-X", payload: "RAIOX_LINK" }],
+});
+
 // O que falta responder num comentário: null, {alvo, texto, replica}
 export function pendencia(c, agora) {
   if (!c.username || c.username === EU) return null;
@@ -120,6 +132,7 @@ export async function rodada() {
   const { dados: feitos } = await ler("comentarios-ig.json", {});
   const { dados: rot } = await ler("roteiros.json", {});
   const naoEnviar = new Set(Object.keys(rot.nao_enviar || {}).map((x) => String(x).toLowerCase().replace("@", "")));   // SAIR/EXCLUIR
+  const emTeste = (u) => Array.isArray(rot.toque) && rot.toque.includes(u);
   const fila = [];
   for (let i = 0; i < mudou.length; i += 8) {
     await Promise.all(mudou.slice(i, i + 8).map(async (m) => {
@@ -130,7 +143,7 @@ export async function rodada() {
       for (const c of cs) {
         const p = pendencia(c, Date.now());
         if (!p || feitos[p.alvo.id]?.pub || naoEnviar.has(c.username.toLowerCase())) continue;
-        if (Date.now() - Date.parse(p.alvo.timestamp) < ESPERA) { delete visto[m.id]; continue; }
+        if (Date.now() - Date.parse(p.alvo.timestamp) < (emTeste(c.username) ? 0 : ESPERA)) { delete visto[m.id]; continue; }
         fila.push({ m, c, p });
       }
     }));
@@ -148,11 +161,13 @@ export async function rodada() {
       if (!p.replica && ehPalavra(c.text)) {
         // no máximo um convite por pessoa a cada 24 h, mesmo que comente em vários posts
         const recente = Object.values(feitos).some((x) => x.conta === conta && x.dm === true && Date.now() - x.em < DIA);
-        if (f.dm === undefined && recente) f.dm = "ja";
+        if (f.dm === undefined && recente && !emTeste(conta)) f.dm = "ja";
         if (f.dm === undefined && !SECO) {
           const cod = novoCodigo();
-          let r = await meta.mensagem({ comment_id: c.id }, conviteBotao(m.media_product_type, cod));
+          const toque = rot.toque === "todos" || emTeste(conta);
+          let r = await meta.mensagem({ comment_id: c.id }, toque ? conviteToque(m.media_product_type) : conviteBotao(m.media_product_type, cod));
           f.botao = !r.error;
+          if (toque) f.toque = true;
           if (r.error) {
             log.push(`@${conta}: botão recusado (${r.error.message}), convite em texto`);
             r = await meta.mensagem({ comment_id: c.id }, { text: convite(m.media_product_type) });
@@ -162,7 +177,7 @@ export async function rodada() {
           if (r.error) { f.erro = r.error.message; cont.sem_direct++; }
           else {
             cont.convites++;
-            await mudar("direct-convite/estado.json", {}, (d) => { d[r.recipient_id] = { u: conta, cod, visto: Date.now(), criado: Date.now() }; }, "convite do Raio-X");
+            await mudar("direct-convite/estado.json", {}, (d) => { d[r.recipient_id] = { u: conta, cod, visto: Date.now(), criado: Date.now(), ...(toque && { toque: true }) }; }, "convite do Raio-X");
           }
           feitos[id] = f;
           await mudar("comentarios-ig.json", {}, (d) => { d[id] = f; }, "comentário: direct");
