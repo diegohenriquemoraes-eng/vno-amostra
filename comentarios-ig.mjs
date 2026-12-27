@@ -169,7 +169,16 @@ export async function rodada() {
   return seco;
 }
 
-if (process.argv[1]?.endsWith("comentarios-ig.mjs")) {
+if (process.argv.includes("--teste-ia")) {
+  // comentários fictícios, nada é publicado: prova a chave da Groq, o treino e a trava
+  let ok = 0;
+  for (const text of ["O cliente sumiu depois que mandei o orçamento", "Discordo, cliente só quer preço", "👏👏👏"]) {
+    const t = await escrever({ text }, "Siga o @vendanaobra", { replica: false });
+    if (t) ok++;
+    console.log(`${text} → ${t}`);
+  }
+  process.exit(ok === 3 ? 0 : 1);
+} else if (process.argv[1]?.endsWith("comentarios-ig.mjs")) {
   const s = await rodada();
   if (SECO && process.env.SECO_ARQUIVO) writeFileSync(process.env.SECO_ARQUIVO, JSON.stringify(s, null, 1));
 }
