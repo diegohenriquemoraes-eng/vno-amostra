@@ -7,6 +7,11 @@
 > SIM → Raio-X → nota → Método continua no `direct-convite.mjs`. Regras: age 4 min depois do comentário e só se o @vendanaobra não
 > respondeu (não dobra com o ChatStart se ele voltar); um convite por pessoa a cada 24 h; prazo de 7 dias da Meta; até 3 respostas nossas
 > por conversa pública. Palavra nova: `PALAVRAS` (lembrete.mjs) ou `EXTRAS` (comentarios-ig.mjs). Estado: `comentarios-ig.json`.
+> 26/12, 22h47: as 77 pendências (34 convites) foram atendidas. A IA gratuita da Groq tem limite por minuto: o robô espera e tenta de novo; comentário só
+> com emoji não usa a IA. Prova da IA sem publicar: workflow "Teste da IA dos comentários". **Mudou o código? A rodada em ciclo usa o antigo por até 5h30:**
+> cancelar a rodada em curso, que a próxima nasce sozinha com o código novo.
+> **Comentar em OUTROS perfis (pedido do Diego, 26/12):** a API não permite e automação por fora arrisca bloqueio. Caminho: Claude escolhe posts
+> pela Business Discovery e escreve os comentários; o Diego aprova e publica. 1ª lista entregue no chat em 26/12.
 > Teste sem enviar: `node comentarios-ig.mjs --seco`. Desligar: `gh workflow disable direct-convite.yml` (para também o SIM) e cancelar a rodada em curso.
 
 > **15/12/2026, ordem do Diego: ROBÔ DESLIGADO.** Workflows AMOSTRA (CADERNO, BLINDADO e lembrete público do Raio-X no
