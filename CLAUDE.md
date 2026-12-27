@@ -28,6 +28,7 @@
 > **EM TESTE (27/12): convite de um toque** (`conviteToque`, quick reply "Quero o Raio-X"). O toque vira mensagem da pessoa e abre a janela: link e solução saem pela
 > nuvem, sem o Chrome. Só para as contas em `toque` no `roteiros.json` privado (hoje, a conta de teste do Diego, sem espera e sem a trava de 24 h). Aprovado pelo Diego:
 > trocar `toque` para "todos", sem mexer no código. Reprovado: apagar `toque`.
+> **Teste completo aprovado na prática em 27/12:** comentário 1h14, convite 1h18, toque 1h19, link 1h20, perguntas prontas 1h23, solução 1h27, tudo pela nuvem. Falta o Diego decidir se liga para todos.
 > Teste sem enviar: `node comentarios-ig.mjs --seco`. Desligar: `gh workflow disable direct-convite.yml` (para também o SIM) e cancelar a rodada em curso.
 
 > **15/12/2026, ordem do Diego: ROBÔ DESLIGADO.** Workflows AMOSTRA (CADERNO, BLINDADO e lembrete público do Raio-X no
