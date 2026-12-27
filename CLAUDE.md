@@ -18,9 +18,13 @@
 > **Rotina diária (aprovada pelo Diego em 26/12; 50 por dia desde 27/12, decisão dele):** tarefa agendada local `retribuir-comentarios-vno`, 9h37, 11h37, 14h37,
 > 17h37 e 19h37, até 10 por vez, pelo menos 3 min entre um e outro (`retribuir.py`: proximos, marcar, bloqueio, placar). Precisa do notebook ligado e do Chrome
 > logado. Pesquisa de 27/12: não há limite oficial; blogs falam em 100 a 150 por dia e 8 a 14 por hora em conta antiga; o risco maior é a automação em si.
-> **Convite com botão (27/12, modelo do Thiago Concer):** a resposta privada leva um botão "Fazer o Raio-X" (modelo `button`, `web_url`, `utm_campaign=botao`), sem pedir
-> SIM. Se a Meta recusar, sai o convite antigo em texto. O toque num link não chega para o robô: medir pela visita com `utm_campaign=botao`; quem escreve a nota (ou SIM)
-> é atendido pelo `direct-convite.mjs`. Lembrete de 23 h só existe para quem escreveu. No estado, `botao: true` = saiu com botão.
+> **Convite com botão (27/12, modelo do Thiago Concer; aceito pela Meta no teste real de 0h41):** a resposta privada leva o botão "Fazer o Raio-X" com link só da pessoa,
+> `vendanaobra.com.br/x/<código>` (rota `x.$codigo.ts` do lp-vendanaobra). Botão recusado = convite antigo em texto. No estado, `botao: true`.
+> **Nota lida sozinha (27/12, pedido do Diego):** o site grava no Blob o clique e as 10 respostas; `raiox.mjs` calcula a nota e escreve a solução do ponto mais fraco (10 textos
+> fixos, um por pergunta, sem IA) + o link do Método. Mudou pergunta no Raio-X, muda `raiox.mjs`. O `direct-convite.mjs` manda 2 min depois de a pessoa terminar.
+> **Limite da Meta:** tocar em link não abre a janela de 24 h, só mensagem da pessoa abre. Quem nunca escreveu entra em `fila: "solucao"` e recebe pelo Chrome.
+> **Cobrança de 24 h (27/12):** quem não respondeu nem fez o Raio-X recebe UM "Oi! Deu certo?" pelo Chrome. Tarefa local `direct-raiox-vno` (10h22, 13h22, 16h22, 20h22,
+> 22h22; até 8 por vez, 30 por dia), fila em `cobranca.mjs` (proximos, marcar, placar). Aviso do Instagram para as duas rotinas (`retribuir.py bloqueio`).
 > Teste sem enviar: `node comentarios-ig.mjs --seco`. Desligar: `gh workflow disable direct-convite.yml` (para também o SIM) e cancelar a rodada em curso.
 
 > **15/12/2026, ordem do Diego: ROBÔ DESLIGADO.** Workflows AMOSTRA (CADERNO, BLINDADO e lembrete público do Raio-X no
