@@ -7,7 +7,7 @@ Estado: retribuir.json no repo privado vno-direct-estado (nunca aqui: este repo 
   python retribuir.py placar"""
 import base64, json, subprocess, sys, time
 from datetime import datetime, timedelta, timezone
-sys.stdout.reconfigure(encoding="utf-8")
+sys.stdout.reconfigure(encoding="utf-8"); sys.stderr.reconfigure(encoding="utf-8")
 CAM = "repos/diegohenriquemoraes-eng/vno-direct-estado/contents/retribuir.json"
 TETO = 30
 HOJE = datetime.now(timezone(timedelta(hours=-3))).strftime("%Y-%m-%d")
