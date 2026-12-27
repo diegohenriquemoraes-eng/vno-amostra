@@ -1,5 +1,14 @@
 # vno-amostra — robô da palavra CADERNO do @vendanaobra (AMOSTRA encerrada em 01/12/2026)
 
+> **26/12/2026: comentários do Instagram agora são deste robô (`comentarios-ig.mjs`), no lugar do ChatStart.** O ChatStart parou de
+> receber os comentários em 15/12, 12h09 (automações ligadas, "conectada: true", zero execuções). O workflow **Direct do convite** roda em
+> ciclo (cerca de 3 min entre voltas) e faz tudo pela Graph API: palavra do vídeo → convite do Raio-X no direct + "te chamei no direct!"; demais comentários e
+> réplicas → IA da Groq com `treino-instagram.txt` (repo privado; mudou o treino do ChatStart, copiar para lá) e trava (`trava.mjs`).
+> SIM → Raio-X → nota → Método continua no `direct-convite.mjs`. Regras: age 4 min depois do comentário e só se o @vendanaobra não
+> respondeu (não dobra com o ChatStart se ele voltar); um convite por pessoa a cada 24 h; prazo de 7 dias da Meta; até 3 respostas nossas
+> por conversa pública. Palavra nova: `PALAVRAS` (lembrete.mjs) ou `EXTRAS` (comentarios-ig.mjs). Estado: `comentarios-ig.json`.
+> Teste sem enviar: `node comentarios-ig.mjs --seco`. Desligar: `gh workflow disable direct-convite.yml` (para também o SIM) e cancelar a rodada em curso.
+
 > **15/12/2026, ordem do Diego: ROBÔ DESLIGADO.** Workflows AMOSTRA (CADERNO, BLINDADO e lembrete público do Raio-X no
 > Instagram), OUTRAS REDES (YouTube e TikTok) e Responder comentarios em `disabled_manually` (`gh workflow disable`); nada
 > apagado. As automações 235/236/238 e o agente Diego do ChatStart foram desligados no mesmo dia. Religar: `gh workflow enable <arquivo>.yml`.

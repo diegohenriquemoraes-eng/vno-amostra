@@ -13,6 +13,7 @@
 import { readFileSync } from "node:fs";
 import { ler, mudar, anotar } from "./lib/estado.js";
 import { PALAVRAS, norm } from "./lembrete.mjs";
+import { travar } from "./trava.mjs";
 
 const DIA = 86400e3;
 const IA_JANELA = (Number(process.env.JANELA_DIAS) || 30) * DIA;
@@ -31,16 +32,6 @@ export const TEXTO_RAIOX = {
 
 // ---------- IA (Groq) ----------
 const TREINO = readFileSync(new URL("./treino-comentarios.txt", import.meta.url), "utf8");
-
-export function travar(texto) {
-  let t = (texto || "").trim().replace(/^["“']|["”']$/g, "").replace(/\s+/g, " ");
-  if (!t || t.length > 220) return null;
-  if (/\d/.test(t.replace(/raio-x|5 passos/gi, ""))) return null;   // nunca número
-  if (/r\$|https?:|www\.|@/i.test(t.replace("vendanaobra.com.br/raio-x", ""))) return null;
-  const semLink = t.replace("vendanaobra.com.br/raio-x", "").replace(/[^\p{L} ]/gu, " ").trim();
-  if (t.includes("raio-x") && semLink.split(/\s+/).filter(Boolean).length < 4) return null;   // link solto, sem frase
-  return t.replace(/\.$/, "");
-}
 
 async function escrever(rede, comentario, titulo) {
   const corpo = {

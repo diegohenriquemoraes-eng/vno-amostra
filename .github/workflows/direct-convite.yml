@@ -1,4 +1,5 @@
 name: Direct do convite
+# Desde 26/12/2026 também responde os comentários (comentarios-ig.mjs), no lugar do ChatStart.
 # Roda em ciclo: confere a cada 3 min por ~5h30 e, no fim, dispara a si mesmo (o agendamento do GitHub atrasa horas).
 on:
   schedule:
@@ -18,15 +19,17 @@ jobs:
           node-version: 22
       - name: Ciclo
         run: |
-          fim=$(( $(date +%s) + 330*60 ))
+          fim=$(( $(date +%s) + 320*60 ))
           while [ $(date +%s) -lt $fim ]; do
-            node direct-convite.mjs || true
+            timeout 600 node comentarios-ig.mjs || true
+            timeout 300 node direct-convite.mjs || true
             sleep 180
           done
         env:
           META_TOKEN: ${{ secrets.META_TOKEN }}
           GH_TOKEN: ${{ secrets.GH_PAT }}
           GH_REPO: diegohenriquemoraes-eng/vno-direct-estado
+          GROQ_KEY: ${{ secrets.GROQ_KEY }}
       - name: Próxima volta
         if: always()
         run: gh workflow run direct-convite.yml -R ${{ github.repository }}

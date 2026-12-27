@@ -41,6 +41,7 @@ const { dados: est } = await ler("direct-convite/estado.json", {});
 const mud = {}; const cont = { link: 0, metodo: 0, nao: 0, lembrete: 0, outros: 0, erro: 0 };
 for (const [id, e] of Object.entries(est)) {
   if (e.fim) continue;
+  if (e.criado && Date.now() - Math.max(e.criado, e.visto || 0) > 14 * 24 * H) continue;   // sem movimento há 14 dias: para de consultar
   const r = await (await fetch(`${A}/${PAGE}/conversations?platform=instagram&user_id=${id}&fields=messages.limit(15){from,message,created_time}&access_token=${pag}`)).json();
   const msgs = (r.data?.[0]?.messages?.data || []).map((m) => ({ eu: m.from?.id === EU || m.from?.username === "vendanaobra", t: (m.message || "").trim(), ts: Date.parse(m.created_time) }));
   if (!msgs.length) continue;
