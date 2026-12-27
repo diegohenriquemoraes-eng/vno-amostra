@@ -10,8 +10,11 @@
 > 26/12, 22h47: as 77 pendências (34 convites) foram atendidas. A IA gratuita da Groq tem limite por minuto: o robô espera e tenta de novo; comentário só
 > com emoji não usa a IA. Prova da IA sem publicar: workflow "Teste da IA dos comentários". **Mudou o código? A rodada em ciclo usa o antigo por até 5h30:**
 > cancelar a rodada em curso, que a próxima nasce sozinha com o código novo.
-> **Comentar em OUTROS perfis (pedido do Diego, 26/12):** a API não permite e automação por fora arrisca bloqueio. Caminho: Claude escolhe posts
-> pela Business Discovery e escreve os comentários; o Diego aprova e publica. 1ª lista entregue no chat em 26/12.
+> **Comentar em OUTROS perfis (pedido do Diego, 26/12):** a API não permite; é pelo Chrome, logado como @vendanaobra. Feito em 26/12: 7 comentários aprovados
+> em perfis grandes (Mãos à Obra saiu da lista) e 11 em **retribuição** a quem comentou nos nossos vídeos desde 01/09 (1.071 pessoas; fila em `retribuir.json`,
+> repo privado). Regras do Diego: uma vez por pessoa, no último post dela, depois de VER o post; não precisa falar de vendas; foto particular = só emoji sóbrio
+> (nunca foguinho, coração ou olhinhos); sempre profissional. Post que não dá para entender: pular. Pausa de uns 25 s entre um e outro, poucos por dia; aviso de
+> bloqueio do Instagram = parar na hora. **Armadilha:** 60 leituras pela Business Discovery gastaram 56% da cota da API, a mesma deste robô: no máximo 20 por hora.
 > Teste sem enviar: `node comentarios-ig.mjs --seco`. Desligar: `gh workflow disable direct-convite.yml` (para também o SIM) e cancelar a rodada em curso.
 
 > **15/12/2026, ordem do Diego: ROBÔ DESLIGADO.** Workflows AMOSTRA (CADERNO, BLINDADO e lembrete público do Raio-X no
