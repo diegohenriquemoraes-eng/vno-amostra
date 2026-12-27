@@ -15,7 +15,7 @@
 > repo privado). Regras do Diego: uma vez por pessoa, no último post dela, depois de VER o post; não precisa falar de vendas; foto particular = só emoji sóbrio
 > (nunca foguinho, coração ou olhinhos); sempre profissional. Post que não dá para entender: pular. Pausa de uns 25 s entre um e outro, poucos por dia; aviso de
 > bloqueio do Instagram = parar na hora. **Armadilha:** 60 leituras pela Business Discovery gastaram 56% da cota da API, a mesma deste robô: no máximo 20 por hora.
-> **Rotina diária (aprovada pelo Diego em 26/12, a partir de 27/12):** tarefa agendada local `retribuir-comentarios-vno`, 9h37, 14h37 e 19h37, até 9 por vez e 25 por dia
+> **Rotina diária (aprovada pelo Diego em 26/12, a partir de 27/12):** tarefa agendada local `retribuir-comentarios-vno`, 9h37, 14h37 e 19h37, até 10 por vez e 30 por dia (era 25; Diego, 26/12)
 > (`retribuir.py`: proximos, marcar, bloqueio, placar). O Diego queria com o computador desligado: não dá, depende do Chrome logado; notebook desligado, roda ao
 > abrir o app. Pausar: desligar a tarefa no app ou `python retribuir.py bloqueio "motivo"`.
 > Teste sem enviar: `node comentarios-ig.mjs --seco`. Desligar: `gh workflow disable direct-convite.yml` (para também o SIM) e cancelar a rodada em curso.

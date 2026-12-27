@@ -9,7 +9,7 @@ import base64, json, subprocess, sys
 from datetime import datetime, timedelta, timezone
 sys.stdout.reconfigure(encoding="utf-8")
 CAM = "repos/diegohenriquemoraes-eng/vno-direct-estado/contents/retribuir.json"
-TETO = 25
+TETO = 30
 HOJE = datetime.now(timezone(timedelta(hours=-3))).strftime("%Y-%m-%d")
 
 def gh(*a, entrada=None):
