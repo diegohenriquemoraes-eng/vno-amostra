@@ -15,9 +15,12 @@
 > repo privado). Regras do Diego: uma vez por pessoa, no último post dela, depois de VER o post; não precisa falar de vendas; foto particular = só emoji sóbrio
 > (nunca foguinho, coração ou olhinhos); sempre profissional. Post que não dá para entender: pular. Pausa de uns 25 s entre um e outro, poucos por dia; aviso de
 > bloqueio do Instagram = parar na hora. **Armadilha:** 60 leituras pela Business Discovery gastaram 56% da cota da API, a mesma deste robô: no máximo 20 por hora.
-> **Rotina diária (aprovada pelo Diego em 26/12, a partir de 27/12):** tarefa agendada local `retribuir-comentarios-vno`, 9h37, 14h37 e 19h37, até 10 por vez e 30 por dia (era 25; Diego, 26/12)
-> (`retribuir.py`: proximos, marcar, bloqueio, placar). O Diego queria com o computador desligado: não dá, depende do Chrome logado; notebook desligado, roda ao
-> abrir o app. Pausar: desligar a tarefa no app ou `python retribuir.py bloqueio "motivo"`.
+> **Rotina diária (aprovada pelo Diego em 26/12; 50 por dia desde 27/12, decisão dele):** tarefa agendada local `retribuir-comentarios-vno`, 9h37, 11h37, 14h37,
+> 17h37 e 19h37, até 10 por vez, pelo menos 3 min entre um e outro (`retribuir.py`: proximos, marcar, bloqueio, placar). Precisa do notebook ligado e do Chrome
+> logado. Pesquisa de 27/12: não há limite oficial; blogs falam em 100 a 150 por dia e 8 a 14 por hora em conta antiga; o risco maior é a automação em si.
+> **Convite com botão (27/12, modelo do Thiago Concer):** a resposta privada leva um botão "Fazer o Raio-X" (modelo `button`, `web_url`, `utm_campaign=botao`), sem pedir
+> SIM. Se a Meta recusar, sai o convite antigo em texto. O toque num link não chega para o robô: medir pela visita com `utm_campaign=botao`; quem escreve a nota (ou SIM)
+> é atendido pelo `direct-convite.mjs`. Lembrete de 23 h só existe para quem escreveu. No estado, `botao: true` = saiu com botão.
 > Teste sem enviar: `node comentarios-ig.mjs --seco`. Desligar: `gh workflow disable direct-convite.yml` (para também o SIM) e cancelar a rodada em curso.
 
 > **15/12/2026, ordem do Diego: ROBÔ DESLIGADO.** Workflows AMOSTRA (CADERNO, BLINDADO e lembrete público do Raio-X no

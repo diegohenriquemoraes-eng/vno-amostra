@@ -1,7 +1,7 @@
 // Comentários do Instagram @vendanaobra, direto pela Graph API (26/12/2026, pedido do Diego).
 // O ChatStart foi desligado em 15/12/2026 e, religado em 21/12, não executou mais nada (automações 235/236/238/258 ligadas,
 // "conectada: true" e zero execuções), então este robô faz o mesmo serviço sem depender dele:
-//   - palavra do vídeo → convite do Raio-X no direct (resposta privada) + "te chamei no direct!" em público;
+//   - palavra do vídeo → convite do Raio-X no direct (resposta privada, com botão que abre o Raio-X, 27/12/2026) + "te chamei no direct!";
 //   - demais comentários e réplicas → resposta curta da IA no tom do Diego (treino no repo privado: treino-instagram.txt).
 // Quem responde o convite é atendido pelo direct-convite.mjs (SIM → Raio-X → nota → Método).
 // Sem dobra com o ChatStart: só age ESPERA minutos depois do comentário e se o @vendanaobra ainda não respondeu.
@@ -32,6 +32,16 @@ export const convite = (tipo) => "Oi! Diego aqui, tudo bem?\n\n" +
   `Vi o teu comentário no ${tipo === "FEED" ? "carrossel" : "vídeo"}.\n\n` +
   "Tenho um diagnóstico grátis que mostra em qual dos 5 passos da venda a tua empresa mais perde: o Raio-X da Venda na Obra.\n\n" +
   "Quer que eu te mande? Responde SIM aqui.";
+// 27/12/2026, pedido do Diego (modelo do Thiago Concer): botão que abre o Raio-X direto, sem pedir SIM. Quem voltar com a nota é
+// atendido pelo direct-convite.mjs. Se a Meta recusar o botão, sai o convite antigo em texto.
+export const RAIOX = "https://vendanaobra.com.br/raio-x?utm_source=instagram&utm_medium=direct&utm_campaign=botao";
+export const conviteBotao = (tipo) => ({ attachment: { type: "template", payload: { template_type: "button",
+  text: "Oi! Diego aqui, tudo bem?\n\n" +
+    `Vi o teu comentário no ${tipo === "FEED" ? "carrossel" : "vídeo"}.\n\n` +
+    "Descobre em qual dos 5 passos da venda a tua empresa mais perde. É grátis, são 10 perguntas.\n\n" +
+    "Depois me conta aqui a tua nota, que eu te mando o conteúdo certo para o teu caso.\n\n" +
+    "É só tocar no botão 👇",
+  buttons: [{ type: "web_url", url: RAIOX, title: "Fazer o Raio-X" }] } } });
 
 // O que falta responder num comentário: null, {alvo, texto, replica}
 export function pendencia(c, agora) {
@@ -140,7 +150,12 @@ export async function rodada() {
         const recente = Object.values(feitos).some((x) => x.conta === conta && x.dm === true && Date.now() - x.em < DIA);
         if (f.dm === undefined && recente) f.dm = "ja";
         if (f.dm === undefined && !SECO) {
-          const r = await meta.mensagem({ comment_id: c.id }, { text: convite(m.media_product_type) });
+          let r = await meta.mensagem({ comment_id: c.id }, conviteBotao(m.media_product_type));
+          f.botao = !r.error;
+          if (r.error) {
+            log.push(`@${conta}: botão recusado (${r.error.message}), convite em texto`);
+            r = await meta.mensagem({ comment_id: c.id }, { text: convite(m.media_product_type) });
+          }
           f.em = Date.now();
           f.dm = !r.error;
           if (r.error) { f.erro = r.error.message; cont.sem_direct++; }
