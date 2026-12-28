@@ -36,7 +36,26 @@ const NAO = /^\s*(n[aã]o|agora n[aã]o|nao obrigad|não obrigad|sem interesse)/
 
 const { dados: est } = await ler("direct-convite/estado.json", {});
 const blob = (await lerBlob()) || {};
-const mud = {}; const cont = { solucao: 0, fila: 0, link: 0, metodo: 0, nao: 0, lembrete: 0, outros: 0, erro: 0 };
+const cont = { solucao: 0, fila: 0, link: 0, metodo: 0, nao: 0, lembrete: 0, outros: 0, erro: 0 };
+// Conversas lidas de 8 em 8 antes do laço (27/12/2026: uma por vez passava de 100 s com 100 pessoas, e o ciclo corta em 300 s).
+const parada = (e) => e.criado && Date.now() - Math.max(e.criado, e.visto || 0) > 14 * 24 * H;   // sem movimento há 14 dias: para de consultar
+const conversas = {};
+const ler8 = Object.entries(est).filter(([, e]) => !e.fim && !parada(e) && !(e.cod && blob[e.cod]?.resp && !e.fila)).map(([id]) => id);
+for (let i = 0; i < ler8.length; i += 8) await Promise.all(ler8.slice(i, i + 8).map(async (id) => {
+  try { conversas[id] = await (await fetch(`${A}/${PAGE}/conversations?platform=instagram&user_id=${id}&fields=messages.limit(15){from,message,created_time}&access_token=${pag}`)).json(); } catch { /* fica para a próxima volta */ }
+}));
+// Grava logo depois de cada pessoa atendida: se o ciclo for cortado no meio, ninguém recebe duas vezes.
+const gravar = async (id, n) => {
+  const antes = est[id];
+  await mudar("direct-convite/estado.json", {}, (d) => {
+    // só o que mudou nesta volta: a rotina do Chrome (cobranca.mjs) grava no mesmo arquivo
+    d[id] ??= {};
+    for (const k of new Set([...Object.keys(antes), ...Object.keys(n)])) {
+      if (!(k in n)) delete d[id][k];
+      else if (n[k] !== antes[k]) d[id][k] = n[k];
+    }
+  }, "direct do convite");
+};
 for (const [id, e] of Object.entries(est)) {
   if (e.fim) continue;
   // terminou o Raio-X: 2 minutos para ver o resultado na tela e a solução vai para o direct
@@ -44,12 +63,12 @@ for (const [id, e] of Object.entries(est)) {
   if (feito?.resp && !e.fila) {
     if (Date.now() - feito.em < 2 * 60e3) continue;
     const s = await enviaSolucao(id, feito.resp);
-    if (s.ok) { mud[id] = { ...e, resp: feito.resp, etapa: "metodo", solucao: Date.now(), fim: true }; cont.solucao++; }
-    else { mud[id] = { ...e, resp: feito.resp, fila: "solucao", ...(s.parte && { parte: s.parte }) }; cont.fila++; }
+    if (s.ok) { await gravar(id, { ...e, resp: feito.resp, etapa: "metodo", solucao: Date.now(), fim: true }); cont.solucao++; }
+    else { await gravar(id, { ...e, resp: feito.resp, fila: "solucao", ...(s.parte && { parte: s.parte }) }); cont.fila++; }
     continue;
   }
-  if (e.criado && Date.now() - Math.max(e.criado, e.visto || 0) > 14 * 24 * H) continue;   // sem movimento há 14 dias: para de consultar
-  const r = await (await fetch(`${A}/${PAGE}/conversations?platform=instagram&user_id=${id}&fields=messages.limit(15){from,message,created_time}&access_token=${pag}`)).json();
+  const r = conversas[id];
+  if (!r) continue;
   const msgs = (r.data?.[0]?.messages?.data || []).map((m) => ({ eu: m.from?.id === EU || m.from?.username === "vendanaobra", t: (m.message || "").trim(), ts: Date.parse(m.created_time) }));
   if (!msgs.length) continue;
   const ult = msgs[0];
@@ -80,17 +99,6 @@ for (const [id, e] of Object.entries(est)) {
       if (await enviaLembrete(id, novo.cod)) { novo.lembrete = Date.now(); novo.etapa = "lembrete"; cont.lembrete++; } else cont.erro++;
     } else if (Date.now() - ultDela >= 24 * H) { novo.lembrete = "fora da janela"; novo.etapa = "lembrete"; }
   }
-  if (JSON.stringify(novo) !== JSON.stringify(e)) mud[id] = novo;
+  if (JSON.stringify(novo) !== JSON.stringify(e)) await gravar(id, novo);
 }
-if (Object.keys(mud).length) await mudar("direct-convite/estado.json", {}, (d) => {
-  // só o que mudou nesta volta: a rotina do Chrome (cobranca.mjs) grava no mesmo arquivo
-  for (const [id, n] of Object.entries(mud)) {
-    const antes = est[id];
-    d[id] ??= {};
-    for (const k of new Set([...Object.keys(antes), ...Object.keys(n)])) {
-      if (!(k in n)) delete d[id][k];
-      else if (n[k] !== antes[k]) d[id][k] = n[k];
-    }
-  }
-}, "direct do convite");
 console.log(JSON.stringify(cont));
