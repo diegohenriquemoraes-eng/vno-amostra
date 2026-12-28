@@ -6,7 +6,7 @@
 // perguntas, o robô manda a solução do ponto mais fraco + o link do Método. A Meta só deixa a API escrever a quem escreveu nas últimas
 // 24 h: sem isso, a solução entra na fila do Chrome (`fila: "solucao"`), que a rotina local entrega (cobranca.mjs).
 import { ler, mudar } from "./lib/estado.js";
-import { lerBlob, solucao, novoCodigo, linkRaioX, botaoRaioX, TXT_FIM, TXT_LINK, TXT_LEMBRETE } from "./raiox.mjs";
+import { lerBlob, solucao, solucaoNota, novoCodigo, linkRaioX, botaoRaioX, TXT_FIM, TXT_LINK, TXT_LEMBRETE } from "./raiox.mjs";
 const A = "https://graph.facebook.com/v21.0", PAGE = "1272959582565285", EU = "17841470188725651";
 const T = process.env.META_TOKEN;
 const H = 3600e3;
@@ -20,25 +20,17 @@ const envia = async (id, textos) => {
   }
   return true;
 };
+// Solução em várias mensagens: se a Meta recusar no meio, `parte` guarda quantas já saíram e o resto continua dali, sem repetir.
+const enviaSolucao = async (id, resp, parte = 0) => {
+  const t = solucao(resp);
+  while (parte < t.length && await envia(id, [t[parte]])) parte++;
+  return { ok: parte === t.length, parte };
+};
 // 27/12/2026 (pedido do Diego): o link vai em botão, numa mensagem só (raiox.mjs → botaoRaioX). Botão recusado = os textos de antes.
 const enviaLink = async (id, cod) => await envia(id, [botaoRaioX(TXT_LINK, cod)]) || envia(id, ["Aqui está:", linkRaioX(cod), TXT_FIM]);
 const enviaLembrete = async (id, cod) => await envia(id, [botaoRaioX(TXT_LEMBRETE, cod)]) || envia(id, [TXT_LEMBRETE, linkRaioX(cod)]);
-const FAIXA = (n) => n < 40
-  ? `Com ${n}, a tua venda ainda está no improviso, e o improviso cobra caro: o orçamento sai sem conversa e ninguém marca o retorno.`
-  : n < 70 ? `Com ${n}, a tua empresa já tem meio processo, e o dinheiro escapa nas emendas: proposta que sai sem próxima ação e cliente que some no "vou pensar".`
-  : `Com ${n}, a tua empresa já tem uma máquina em construção. Falta apertar os parafusos da proposta e do fechamento.`;
-const SOL = {
-  atracao: "Monta a lista dos arquitetos e engenheiros das tuas obras e procura um por semana perguntando da obra dele, sem oferecer nada. No fechamento, pede: \"já que te ajudei a decidir, me indica duas pessoas que estejam construindo?\"",
-  conexao: "Antes de qualquer número, pergunta: \"Me conta da obra: em que fase está e o que é mais importante para você nessa parte?\" e pede 5 minutos de ligação. Orçamento sem conversa vira só número para comparar. E toda proposta sai com dia e hora marcados para vocês conversarem de novo.",
-  diagnostico: "Só sai da obra com 5 respostas: para que é, prazo real, quem mais decide, o que não agradou antes e o que não pode acontecer. Antes de mandar preço, pergunta: \"até quando você pretende tomar essa decisão?\"",
-  oferta: "Não manda o PDF solto: pede 15 minutos para apresentar (\"tem 3 pontos técnicos que num PDF se perdem\") e abre a proposta pelo que o cliente disse que precisa resolver, o risco que a escolha evita e a garantia. O preço vem por último.",
-  decisao: "No \"vou pensar\", responde: \"Eu no seu lugar também faria. O que você espera encontrar lá que não encontrou aqui?\" e marca na hora: \"faz os outros e volta para conversar comigo, quinta às 10h?\". Pedido de desconto vira troca: \"se eu conseguir, a gente fecha agora?\"",
-};
-const passo = (t) => /atra[cç]/.test(t) ? "atracao" : /conex/.test(t) ? "conexao" : /diagn/.test(t) ? "diagnostico" : /oferta|proposta/.test(t) ? "oferta" : /decis|fechament/.test(t) ? "decisao" : null;
-const respostaNota = (n, t) => {
-  const p = passo(t) || (n < 40 ? "conexao" : n < 70 ? "decisao" : "oferta");
-  return [FAIXA(n), SOL[p], "Tudo isso está dentro do Método Venda Blindada: os 5 passos da venda, com o roteiro de cada um e o contrato que eu uso nas minhas negociações.", "https://vendanaobra.com.br/metodo-venda-blindada?src=direct"];
-};
+const passo = (t) => /atra[cç]/.test(t) ? "Atração" : /conex/.test(t) ? "Conexão" : /diagn/.test(t) ? "Diagnóstico" : /oferta|proposta/.test(t) ? "Oferta" : /decis|fechament/.test(t) ? "Decisão" : null;
+const respostaNota = (n, t) => solucaoNota(n, passo(t) || (n < 40 ? "Conexão" : n < 70 ? "Decisão" : "Oferta"));
 const SIM = /^\s*(sim|s|quero|quero sim|manda|pode mandar|pode enviar|pode ser|bora|ok|claro|👍|com certeza|opa|quero!?)\b/i;
 const NAO = /^\s*(n[aã]o|agora n[aã]o|nao obrigad|não obrigad|sem interesse)/i;
 
@@ -51,8 +43,9 @@ for (const [id, e] of Object.entries(est)) {
   const feito = e.cod && blob[e.cod];
   if (feito?.resp && !e.fila) {
     if (Date.now() - feito.em < 2 * 60e3) continue;
-    if (await envia(id, solucao(feito.resp))) { mud[id] = { ...e, resp: feito.resp, etapa: "metodo", solucao: Date.now(), fim: true }; cont.solucao++; }
-    else { mud[id] = { ...e, resp: feito.resp, fila: "solucao" }; cont.fila++; }
+    const s = await enviaSolucao(id, feito.resp);
+    if (s.ok) { mud[id] = { ...e, resp: feito.resp, etapa: "metodo", solucao: Date.now(), fim: true }; cont.solucao++; }
+    else { mud[id] = { ...e, resp: feito.resp, fila: "solucao", ...(s.parte && { parte: s.parte }) }; cont.fila++; }
     continue;
   }
   if (e.criado && Date.now() - Math.max(e.criado, e.visto || 0) > 14 * 24 * H) continue;   // sem movimento há 14 dias: para de consultar
@@ -66,7 +59,9 @@ for (const [id, e] of Object.entries(est)) {
     const num = ult.t.match(/\b(100|[1-9]?\d)\b/);
     const cod = (novo.cod ||= novoCodigo());
     if (e.fila === "solucao") {   // escreveu antes de a rotina do Chrome entregar: a janela abriu
-      if (await envia(id, solucao(e.resp))) { novo.etapa = "metodo"; novo.solucao = Date.now(); novo.fim = true; delete novo.fila; cont.solucao++; } else cont.erro++;
+      const s = await enviaSolucao(id, e.resp, e.parte);
+      if (s.ok) { novo.etapa = "metodo"; novo.solucao = Date.now(); novo.fim = true; delete novo.fila; delete novo.parte; cont.solucao++; }
+      else { if (s.parte) novo.parte = s.parte; cont.erro++; }
     } else if (e.etapa === "link" || e.etapa === "lembrete") {
       if (num) { if (await envia(id, respostaNota(+num[1], ult.t.toLowerCase()))) { novo.etapa = "metodo"; novo.fim = true; cont.metodo++; } else cont.erro++; }
       else if (NAO.test(ult.t)) { if (await envia(id, ["Tranquilo! Tamo junto."])) { novo.fim = true; cont.nao++; } else cont.erro++; }

@@ -35,7 +35,7 @@ if (cmd === "proximos") {
     if (e.fila !== "solucao" && conv.messages?.data?.some((m) => m.from?.id === id)) continue;
     const cod = e.cod || novoCodigo();
     if (!e.cod || !e.u) mud[id] = { cod, u };
-    out.push({ id, conta: u, tipo: e.fila === "solucao" ? "solucao" : "cobranca", texto: e.fila === "solucao" ? solucao(e.resp).join("\n\n") : cobranca(cod) });
+    out.push({ id, conta: u, tipo: e.fila === "solucao" ? "solucao" : "cobranca", textos: e.fila === "solucao" ? solucao(e.resp).slice(e.parte || 0) : [cobranca(cod)] });
   }
   if (Object.keys(mud).length) await mudar(ARQ, {}, (d) => { for (const [id, m] of Object.entries(mud)) Object.assign(d[id], m); }, "cobrança: códigos");
   console.log(JSON.stringify(out, null, 1));
@@ -45,7 +45,7 @@ if (cmd === "proximos") {
     const e = d[a];
     if (b === "pulado") { e.pulado = c || "sem motivo"; return; }
     e.chrome = Date.now();
-    if (e.fila === "solucao") { delete e.fila; e.etapa = "metodo"; e.solucao = Date.now(); e.fim = true; } else e.cobrado = Date.now();
+    if (e.fila === "solucao") { delete e.fila; delete e.parte; e.etapa = "metodo"; e.solucao = Date.now(); e.fim = true; } else e.cobrado = Date.now();
   }, "direct pelo Chrome");
   console.log("ok", nHoje() + (b === "enviado" ? 1 : 0), "hoje");
 } else {

@@ -25,6 +25,9 @@
 > **Limite da Meta:** tocar em link não abre a janela de 24 h, só mensagem da pessoa abre. Quem nunca escreveu entra em `fila: "solucao"` e recebe pelo Chrome.
 > **Cobrança de 24 h (27/12):** quem não respondeu nem fez o Raio-X recebe UM "Oi! Deu certo?" pelo Chrome. Tarefa local `direct-raiox-vno` (10h22, 13h22, 16h22, 20h22,
 > 22h22; até 8 por vez, 30 por dia), fila em `cobranca.mjs` (proximos, marcar, placar). Aviso do Instagram para as duas rotinas (`retribuir.py bloqueio`).
+> **Solução didática (27/12 à noite, pedido do Diego):** 4 mensagens: nota e dor, passo a passo do Caderno com uma tarefa para hoje, capítulo e página do Método, e só então a oferta com o link.
+> Textos e páginas em `raiox.mjs` (`SOLUCAO`, `onde`), conferidos no PDF de 97 páginas (`Desktop\Venda na Obra\Caderno-Construcao\Caderno-dos-5-Passos.pdf`). **Caderno regerado = conferir as páginas de novo.**
+> Falhou no meio: `parte` no estado guarda quantas saíram e o resto continua dali.
 > **VALE AGORA (23h23 de 27/12, aprovado pelo Diego): voltou o convite de um toque, "Quero o Raio-X"** (`toque: "todos"` no `roteiros.json` privado). Medido em 27/12: um toque = 7 receberam,
 > 5 tocaram, 2 terminaram; link na 1ª mensagem = 16 receberam, 2 tocaram, 0 terminou (muitos só à noite). Conferir de novo em 03/01/2027.
 > **De 10h23 de 27/12 até 23h23 de 27/12 (desligado): a 1ª mensagem levava o botão "Fazer o Raio-X" com o link** (`conviteBotao`), sem pedir SIM nem toque antes. A chave `toque` tinha saído do
