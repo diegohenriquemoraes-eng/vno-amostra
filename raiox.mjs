@@ -118,7 +118,9 @@ const SOLUCAO = [
     onde: "capítulo 12, \"As seis objeções que você vai ouvir\", página 49, e o retorno no capítulo 14, páginas 60 e 61" },
 ];
 
-const OFERTA = "O Método Venda Blindada traz os 5 passos da venda completos, com as frases prontas e os exercícios de cada um, do primeiro contato ao fechamento. Vai junto o contrato que eu uso nas minhas negociações.\n\n" +
+// Nunca dizer que o Caderno tem "frases prontas" (Diego, 27/12/2026: tira valor). O argumento é que ele usa o método em todas as negociações.
+const OFERTA = "O Método Venda Blindada é o método que eu uso em todas as minhas negociações.\n\n" +
+  "São os 5 passos da venda, do primeiro contato ao fechamento, e o contrato que deixa por escrito tudo o que foi combinado com o cliente.\n\n" +
   `Se fizer sentido para a tua empresa, é só abrir aqui:\n\n${LINK_METODO}`;
 const passoAPasso = (s) => `${s.abre || "Faz assim:"}\n\n${s.passos.map((p, i) => `${i + 1}. ${p}`).join("\n\n")}\n\nPara começar hoje: ${s.hoje}`;
 
