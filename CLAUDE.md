@@ -1,5 +1,19 @@
 # vno-amostra — robô da palavra CADERNO do @vendanaobra (AMOSTRA encerrada em 01/12/2026)
 
+> **30/12/2026, 18h30, ordem do Diego: COMENTÁRIOS NOS VÍDEOS DELE E DIRECT AGORA SÃO DO MUSE (agente de IA da Meta).** Desligados, nada apagado:
+> workflow **Direct do convite** (`comentarios-ig.mjs` + `direct-convite.mjs`; rodada em curso cancelada), tarefa local `direct-raiox-vno`, automações
+> 235/236/238/258 e agente Diego 27297 do ChatStart. AMOSTRA, OUTRAS REDES e Responder comentarios já estavam desligados.
+> **CONTINUA LIGADA só a retribuição em outros perfis:** tarefa local `retribuir-comentarios-vno` + `retribuir.py` (50 por dia).
+> Efeito: quem terminar o Raio-X por link já enviado NÃO recebe mais a solução no direct, embora a tela do `/raio-x` ainda diga que recebe.
+> Religar só com ordem do Diego: `gh workflow enable direct-convite.yml` + `gh workflow run direct-convite.yml`, reativar a tarefa e os PUT do ChatStart.
+> Os blocos abaixo sobre comentários próprios e direct são histórico; os de retribuição valem.
+> **Medido em 30/12 (retribuição):** 196 feitos, 174 pulados (47% das visitas; a maioria por perfil fechado, sem post ou post velho), 700 na fila; 10 dos 196
+> voltaram a comentar em dia posterior; 73 pessoas que comentaram desde 26/12 não estão na fila (ela não se renova); nenhum comentário levou pergunta.
+> Visitas ao perfil: 41 a 50 por dia de 23 a 25/12, 82 a 107 de 27 a 29/12 (não prova causa: Natal e Reels também pesam).
+> **Melhorias PROPOSTAS, aguardando o Diego:** 1) fila que se renova, com os mais recentes primeiro; 2) filtro prévio pela API (a cota ficou livre; até 20 por
+> hora) e empresas da construção na frente; 3) pergunta técnica em metade dos comentários, como teste; 4) responder a quem responde ao nosso comentário;
+> 5) placar de sexta; 6) segunda visita depois de 30 dias a quem voltou; 7) 3 comentários por dia em perfis grandes do setor.
+
 > **26/12/2026: comentários do Instagram agora são deste robô (`comentarios-ig.mjs`), no lugar do ChatStart.** O ChatStart foi
 > desligado em 15/12 (ordem do Diego) e, religado em 21/12, nunca mais executou nada (automações ligadas, "conectada: true", zero execuções). O workflow **Direct do convite** roda em
 > ciclo (cerca de 3 min entre voltas) e faz tudo pela Graph API: palavra do vídeo → convite do Raio-X no direct + "te chamei no direct!"; demais comentários e
