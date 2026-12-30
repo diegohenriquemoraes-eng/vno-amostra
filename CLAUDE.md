@@ -10,9 +10,15 @@
 > **Medido em 30/12 (retribuição):** 196 feitos, 174 pulados (47% das visitas; a maioria por perfil fechado, sem post ou post velho), 700 na fila; 10 dos 196
 > voltaram a comentar em dia posterior; 73 pessoas que comentaram desde 26/12 não estão na fila (ela não se renova); nenhum comentário levou pergunta.
 > Visitas ao perfil: 41 a 50 por dia de 23 a 25/12, 82 a 107 de 27 a 29/12 (não prova causa: Natal e Reels também pesam).
-> **Melhorias PROPOSTAS, aguardando o Diego:** 1) fila que se renova, com os mais recentes primeiro; 2) filtro prévio pela API (a cota ficou livre; até 20 por
-> hora) e empresas da construção na frente; 3) pergunta técnica em metade dos comentários, como teste; 4) responder a quem responde ao nosso comentário;
-> 5) placar de sexta; 6) segunda visita depois de 30 dias a quem voltou; 7) 3 comentários por dia em perfis grandes do setor.
+> **Melhorias NO AR desde 30/12/2026, 18h50 (aprovadas pelo Diego: ideias 1 a 5 e 7; a 6, segunda visita, ficou de fora):**
+> 1) `atualizar` põe na fila quem comentou nos últimos 4 dias (até 3 dias = passa na frente); 2) filtro pela API, 20 perfis por hora: profissional parado sai,
+> construção vai para a frente (conta pessoal ou fechada a API não mostra, só o Chrome); 3) teste pergunta x elogio, grupo fixo por conta (hash);
+> 4) `ler-notificacoes.js` + `reacoes` + `revisar` + `resposta`: quem curtiu ou respondeu, e uma resposta nossa por pessoa; 5) `semana`, tarefa local
+> `placar-outros-perfis-vno`, sexta por volta das 9h20; 7) perfis grandes (`GRANDES`, 16 contas), 1 por rodada, até 3 por dia, mesma conta só depois de 4 dias.
+> Teto de 50 por dia SOMA pessoas, perfis grandes e respostas. Conclusão do teste a partir de 08/01/2027, com 80 ou mais em cada grupo.
+> **Armadilhas:** o painel de notificações só guarda cerca de 3 horas (ler em toda rodada; à noite perde-se parte); a aba "Comentários" dele só traz os nossos
+> posts, a resposta em post alheio aparece em "Tudo" como "mencionou você"; há contas que começam com "_", então chave interna do `retribuir.json` se
+> confere pela lista `META`, nunca pelo sublinhado. Testar sem gravar: `--seco`.
 
 > **26/12/2026: comentários do Instagram agora são deste robô (`comentarios-ig.mjs`), no lugar do ChatStart.** O ChatStart foi
 > desligado em 15/12 (ordem do Diego) e, religado em 21/12, nunca mais executou nada (automações ligadas, "conectada: true", zero execuções). O workflow **Direct do convite** roda em
